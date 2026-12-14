@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Material Desktop
+Comment=A Material 3 desktop on the labwc Wayland compositor
+Exec=/usr/local/bin/material-desktop-session
+TryExec=labwc
+Type=Application
+DesktopNames=labwc;wlroots

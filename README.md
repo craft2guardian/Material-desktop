@@ -122,7 +122,12 @@ use it. Missing lines are added to your labwc `autostart` too. Your
 original `rc.xml` is backed up once as `rc.xml.before-material-desktop`. It won't overwrite an existing
 labwc or matugen config; it tells you what to merge instead.
 
-Then log in to a **labwc** session. The installer makes your first
+The installer also offers to add **Material Desktop** to your login
+screen (SDDM, GDM, …). Log out, pick **Material Desktop** from the
+session menu (in SDDM it's at the bottom left), and log in. If a login
+fails, see `~/.local/state/material-desktop/session.log`.
+
+Then log in to the **Material Desktop** session. The installer makes your first
 colour scheme from the default wallpaper.
 
 To change the wallpaper (the colours follow):
@@ -197,6 +202,7 @@ labwc/
   theme/          Material-desktop window theme (themerc + SVG buttons)
   config/         starter rc.xml and autostart
 matugen/          matugen config and colour templates
+session/          login screen entry and session launcher
 scripts/          update, labwc settings, colours, title-bar buttons, default wallpaper
 docs/             roadmap
 ```

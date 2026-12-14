@@ -91,6 +91,38 @@ if [ "$INSTALL_DEPS" -eq 1 ]; then
     install_deps
 fi
 
+# 0b. Login screen entry, so "Material Desktop" can be picked in SDDM,
+#     GDM and other display managers. Needs sudo (system folders); only
+#     done when missing or changed. To remove:
+#     sudo rm /usr/share/wayland-sessions/material-desktop.desktop /usr/local/bin/material-desktop-session
+SESSION_FILE=/usr/share/wayland-sessions/material-desktop.desktop
+SESSION_BIN=/usr/local/bin/material-desktop-session
+if ! cmp -s "$REPO/session/material-desktop.desktop" "$SESSION_FILE" \
+    || ! cmp -s "$REPO/session/material-desktop-session" "$SESSION_BIN"; then
+    answer=n
+    if [ "$ASSUME_YES" -eq 1 ]; then
+        answer=y
+    elif [ -t 0 ]; then
+        read -r -p "  Add \"Material Desktop\" to the login screen's session list? (uses sudo) [Y/n] " answer
+        answer="${answer:-y}"
+    fi
+    case "$answer" in
+        [Yy]*)
+            if sudo install -Dm755 "$REPO/session/material-desktop-session" "$SESSION_BIN" \
+                && sudo install -Dm644 "$REPO/session/material-desktop.desktop" "$SESSION_FILE"; then
+                say "Added \"Material Desktop\" to the login screen (pick it from the session menu)"
+            else
+                say "Couldn't add the login screen entry"
+            fi
+            ;;
+        *)
+            say "Login screen entry not installed. Run ./install.sh in a terminal to add it."
+            ;;
+    esac
+else
+    say "Login screen entry: up to date"
+fi
+
 # 1. Shell -> ~/.config/quickshell/material-desktop (symlink, so a
 #    git pull updates it)
 mkdir -p "$CONFIG/quickshell"

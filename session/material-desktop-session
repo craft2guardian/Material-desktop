@@ -1,0 +1,14 @@
+#!/bin/sh
+# Starts a Material Desktop session from a login screen (SDDM, GDM, ...).
+# labwc runs ~/.config/labwc/autostart, which starts the shell.
+# Log: ~/.local/state/material-desktop/session.log
+
+export XDG_SESSION_DESKTOP=material-desktop
+export XDG_SESSION_TYPE=wayland
+
+logdir="${XDG_STATE_HOME:-$HOME/.local/state}/material-desktop"
+mkdir -p "$logdir"
+# Keep the previous log, for when a login fails.
+[ -f "$logdir/session.log" ] && mv -f "$logdir/session.log" "$logdir/session.log.old"
+
+exec labwc "$@" >"$logdir/session.log" 2>&1
