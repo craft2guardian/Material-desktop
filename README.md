@@ -30,6 +30,13 @@ and shared by the shell, window title bars and menus.
   hovered) and stay in the **notification centre**, which opens from the
   bell or the clock: history grouped by app, clear one, an app's or all,
   Do not disturb, and a month calendar.
+- **Settings app**, in the style of Android desktop settings: search,
+  grouped categories, and pages for Network, Bluetooth, Sound, Battery &
+  power, Notifications, Wallpaper & style (pick from your Pictures
+  folder), Desktop & taskbar (taskbar style, pinned apps), and About &
+  updates (system info, one-click Material Desktop updates). Open it from
+  the launcher, the gear in quick settings, or
+  `qs -c material-desktop ipc call settings open`.
 - **Animated popups**: the launcher and quick settings grow in from the
   taskbar with Material 3 easing; quick settings pages slide.
 - **Window theme for labwc**: Material 3 title bars with round
@@ -108,8 +115,17 @@ To run the shell by hand (e.g. while developing): `qs -c material-desktop`
 
 ## Configure
 
-For now, settings live in `shell/Config.qml`: taskbar style, pinned apps
-(by desktop-file ID) and the lock / power commands.
+Use the **Settings** app. Settings are saved to
+`~/.config/material-desktop/settings.json`, which you can also edit by
+hand (changes apply live), e.g. the lock and power-menu commands.
+
+## Update
+
+Settings › About & updates › **Check**, then **Update now**. Or run
+`scripts/update.sh`. It stops the shell, pulls, reinstalls and restarts
+it (log: `~/.local/state/material-desktop/update.log`). Don't `git pull`
+while the shell is running: it reloads as files change and can catch the
+update half-way.
 
 ## Layout
 
@@ -130,12 +146,13 @@ shell/            Quickshell (QML) shell
   WallpaperService.qml  current wallpaper + IPC to change it
   assets/         default wallpaper
   Theme.qml       Material 3 colour roles, type, shape, motion
-  Config.qml      user settings
+  Config.qml      user settings (settings.json)
+  SettingsWindow.qml  Settings app; Settings*Page.qml are its pages
 labwc/
   theme/          Material-desktop window theme (themerc + SVG buttons)
   config/         starter rc.xml and autostart
 matugen/          matugen config and colour templates
-scripts/          colours, title-bar buttons, default wallpaper
+scripts/          update, colours, title-bar buttons, default wallpaper
 docs/             roadmap
 ```
 

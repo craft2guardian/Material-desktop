@@ -9,6 +9,7 @@ Item {
     id: page
 
     signal back
+    property bool showBack: true
 
     // Network whose row is expanded (password / actions).
     property string expandedSsid: ""
@@ -47,13 +48,14 @@ Item {
             spacing: 4
 
             IconButton {
+                visible: page.showBack
                 icon: "arrow_back"
                 onClicked: page.back()
             }
 
             Text {
                 Layout.fillWidth: true
-                Layout.leftMargin: 4
+                Layout.leftMargin: page.showBack ? 4 : 8
                 text: "Wi-Fi"
                 color: Theme.m3onSurface
                 font.family: Theme.font

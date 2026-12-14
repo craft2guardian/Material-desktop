@@ -41,4 +41,10 @@ ShellRoot {
     NotificationPopups {
         screen: Quickshell.screens[0]
     }
+
+    // The Settings app window exists only while it's open.
+    LazyLoader {
+        active: SettingsApp.open
+        SettingsWindow {}
+    }
 }

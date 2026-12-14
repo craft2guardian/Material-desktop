@@ -55,7 +55,22 @@ else
     say "Installed $CONFIG/matugen/config.toml"
 fi
 
-# 6. First run: colours from the default wallpaper
+# 6. A launcher entry for the Settings app
+mkdir -p "$DATA/applications"
+cat > "$DATA/applications/material-desktop-settings.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Settings
+GenericName=Material Desktop settings
+Comment=Wi-Fi, Bluetooth, sound, wallpaper, taskbar and updates
+Icon=preferences-system
+Exec=qs -c material-desktop ipc call settings open
+Categories=Settings;
+Keywords=preferences;control;wifi;bluetooth;wallpaper;
+DESKTOP
+say "Added Settings to the launcher"
+
+# 7. First run: colours from the default wallpaper
 if [ ! -e "$CONFIG/material-desktop/colors.json" ]; then
     if command -v matugen >/dev/null 2>&1; then
         sh "$CONFIG/material-desktop/scripts/set-colours.sh" "$REPO/shell/assets/wallpaper.png" >/dev/null 2>&1 \

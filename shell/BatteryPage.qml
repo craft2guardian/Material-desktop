@@ -6,6 +6,7 @@ Item {
     id: page
 
     signal back
+    property bool showBack: true
 
     ColumnLayout {
         anchors.fill: parent
@@ -14,12 +15,14 @@ Item {
 
         PageHeader {
             Layout.fillWidth: true
-            title: "Battery"
+            title: BatteryService.available ? "Battery" : "Power"
+            showBack: page.showBack
             onBack: page.back()
         }
 
         // Big charge readout
         RowLayout {
+            visible: BatteryService.available
             Layout.fillWidth: true
             Layout.leftMargin: 8
             spacing: 16
@@ -51,6 +54,7 @@ Item {
 
         // Charge bar
         Rectangle {
+            visible: BatteryService.available
             Layout.fillWidth: true
             Layout.leftMargin: 8
             Layout.rightMargin: 8

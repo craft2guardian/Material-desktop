@@ -39,17 +39,22 @@ it's planned as one app rather than separate tools.
 
 ## 4. Settings app
 A normal window built in Quickshell, with a page per area.
-- [ ] App frame: sidebar, search, Material 3 layout
-- [ ] **Wallpaper**: picker with thumbnails, folders, fill modes, slideshow
+- [x] App frame: sidebar, search, Material 3 layout (Android desktop style) *(untested)*
+- [x] **Wallpaper**: picker with thumbnails from ~/Pictures *(untested)*
+- [ ] **Wallpaper**: other folders, file picker, fill modes, slideshow
 - [ ] **Colours and theme**: from the wallpaper or a chosen colour, presets, light/dark/auto; applied to the shell, window theme, and GTK and Qt apps
-- [ ] **Desktop layout**: taskbar position and style, pinned apps, launcher options
-- [ ] **Network, Bluetooth, Sound, Display, Power**: full versions of the quick settings
-- [ ] **System information**: CPU, RAM, GPU, disks, OS and kernel, live usage graphs
+- [x] **Desktop layout**: taskbar style, pinned apps (add, reorder, remove) *(untested)*
+- [ ] **Desktop layout**: taskbar position, launcher options
+- [x] **Network, Bluetooth, Sound, Power** pages
+- [ ] **Display** page (resolution, scale, night light)
+- [x] **System information**: device, OS, kernel, CPU, memory, GPU, disk, uptime *(untested)*
+- [ ] **System information**: live usage graphs
 - [ ] **Storage**: disks and partitions, usage by folder, clean caches and trash (UDisks2)
 - [ ] **App permissions**: camera, microphone, location, files and network per app, for Flatpak apps (portals / `flatpak override`)
+- [ ] Password prompts (polkit agent), needed for system updates
 - [ ] **System update**: check for, list and install OS updates with progress (PackageKit / dnf)
-- [ ] **Update Material Desktop**: show the current version, check GitHub for a new one, update and restart the shell
-- [ ] Settings saved to a config file instead of `Config.qml`
+- [x] **Update Material Desktop**: version, check GitHub, what's new, update and restart *(untested)*
+- [x] Settings saved to `~/.config/material-desktop/settings.json`
 
 ## 5. Windows and virtual desktops
 - [x] Snap with keys: Super+arrows *(labwc)*

@@ -6,6 +6,7 @@ Item {
     id: page
 
     signal back
+    property bool showBack: true
 
     ColumnLayout {
         anchors.fill: parent
@@ -15,6 +16,7 @@ Item {
         PageHeader {
             Layout.fillWidth: true
             title: "Sound"
+            showBack: page.showBack
             onBack: page.back()
         }
 

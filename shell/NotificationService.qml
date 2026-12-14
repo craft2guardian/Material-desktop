@@ -39,7 +39,8 @@ Singleton {
             }
             groups[app].push(n);
         }
-        return order.flatMap(app => groups[app]);
+        // (QML's JavaScript has no Array.flatMap(), so concat the groups.)
+        return order.reduce((list, app) => list.concat(groups[app]), []);
     }
 
     readonly property string icon: dnd ? "notifications_off"

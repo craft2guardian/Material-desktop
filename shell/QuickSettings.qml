@@ -183,14 +183,14 @@ Popout {
 
                 Item { Layout.fillWidth: true }
 
-                // From the sketch. TODO: edit tiles, open the Settings app.
+                // From the sketch. TODO: edit tiles.
                 IconButton {
                     icon: "edit"
                     opacity: 0.5
                 }
                 IconButton {
                     icon: "settings"
-                    opacity: 0.5
+                    onClicked: SettingsApp.show(qs.page === "main" ? "" : (qs.page === "wifi" ? "network" : qs.page === "battery" ? "power" : qs.page))
                 }
             }
         }

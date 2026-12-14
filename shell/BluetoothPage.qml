@@ -8,6 +8,7 @@ Item {
     id: page
 
     signal back
+    property bool showBack: true
 
     // Device whose actions are showing (by address).
     property string expanded: ""
@@ -169,6 +170,7 @@ Item {
         PageHeader {
             Layout.fillWidth: true
             title: "Bluetooth"
+            showBack: page.showBack
             onBack: page.back()
 
             IconButton {
