@@ -86,13 +86,14 @@ PanelWindow {
                 }
             }
 
-            // Search pill (opens the launcher).
+            // Search pill: opens the search window.
             Rectangle {
                 Layout.rightMargin: 6
                 implicitWidth: 200
                 implicitHeight: 44
                 radius: 22
-                color: Theme.m3surfaceContainerHighest
+                color: Popouts.search ? Theme.m3secondaryContainer : Theme.m3surfaceContainerHighest
+                Behavior on color { ColorAnimation { duration: Theme.durationShort } }
 
                 RowLayout {
                     anchors.fill: parent
@@ -110,7 +111,7 @@ PanelWindow {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Popouts.open("launcher")
+                    onClicked: Popouts.toggle("search")
                 }
             }
 

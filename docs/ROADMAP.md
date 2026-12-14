@@ -74,7 +74,8 @@ A normal window built in Quickshell, with a page per area.
 - [ ] Multi-monitor: popups on the active screen
 
 ## 6. Desktop
-- [ ] Global search: apps, files, settings, calculator and commands, from the launcher
+- [x] Global search window: apps, settings, files, calculator, commands, web *(untested)*
+- [ ] Search: recent files, more web engines, plugins
 - [ ] Recent files in the launcher
 - [ ] Widgets: clock, weather, calendar, media player, system monitor, notes
 - [ ] Customisable desktop: add, move and resize widgets; saved layouts

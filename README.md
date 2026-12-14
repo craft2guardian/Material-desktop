@@ -18,6 +18,11 @@ and shared by the shell, window title bars and menus.
   Full-width or floating.
 - **Launcher**: search, pinned apps, all apps, keyboard navigation, and
   a user / power menu.
+- **Search window** (search pill on the taskbar, or Super+S), separate
+  from the start menu: apps, settings pages, files in your home folder,
+  a calculator (Enter copies the answer), `> command` to run something,
+  and web search, with a preview pane and actions (open, open folder,
+  copy path, pin to taskbar).
 - **Quick settings**: opens from the status chip (scroll on the chip to
   change volume). Tiles for Wi-Fi, Bluetooth and power mode, a volume
   slider and a battery chip, each with its own page:
@@ -127,6 +132,7 @@ To run the shell by hand (e.g. while developing): `qs -c material-desktop`
 | Key | Action |
 |---|---|
 | Super (tap) or Super+Space | Open / close the launcher |
+| Super+S | Open / close search |
 | Esc | Close a popup |
 | Brightness / volume keys | Change brightness / volume (starter config) |
 | Super+Left / Right | Snap window to half the screen |
@@ -159,7 +165,8 @@ update half-way.
 shell/            Quickshell (QML) shell
   shell.qml       entry point
   Taskbar.qml     taskbar
-  Launcher.qml    launcher
+  Launcher.qml    launcher (start menu)
+  SearchPanel.qml, SearchService.qml  search window and what it finds
   QuickSettings.qml  quick settings panel (WifiPage.qml: Wi-Fi menu)
   Popout.qml      shared animated popup window
   Network.qml     Wi-Fi state and actions (nmcli)

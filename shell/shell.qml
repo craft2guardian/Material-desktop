@@ -35,6 +35,10 @@ ShellRoot {
         screen: Quickshell.screens[0]
     }
 
+    SearchPanel {
+        screen: Quickshell.screens[0]
+    }
+
     QuickSettings {
         screen: Quickshell.screens[0]
     }

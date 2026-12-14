@@ -44,6 +44,9 @@
     <keybind key="W-space">
       <action name="Execute" command="qs -c material-desktop ipc call launcher toggle" />
     </keybind>
+    <keybind key="W-s">
+      <action name="Execute" command="qs -c material-desktop ipc call search toggle" />
+    </keybind>
 
     <!-- Brightness and volume keys -->
     <keybind key="XF86MonBrightnessUp">

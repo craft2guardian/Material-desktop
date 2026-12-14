@@ -27,6 +27,9 @@ Singleton {
     // How long pop-up notifications stay up, in seconds.
     readonly property int notificationSeconds: s.notificationSeconds
 
+    // Web search from the search window; %s is replaced by the query.
+    readonly property string searchUrl: s.searchUrl
+
     // Check for system updates in the background.
     readonly property bool autoCheckUpdates: s.autoCheckUpdates
 
@@ -80,6 +83,7 @@ Singleton {
             property real textScale: 1.0
             property bool reduceMotion: false
             property int notificationSeconds: 6
+            property string searchUrl: "https://duckduckgo.com/?q=%s"
             property var pinnedApps: [
                 "org.gnome.Nautilus",
                 "thunar",
