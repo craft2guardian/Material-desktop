@@ -34,26 +34,14 @@ Item {
                 // --- Output ---
                 SectionLabel { text: "Output" }
 
-                RowLayout {
+                M3Slider {
                     Layout.fillWidth: true
-                    spacing: 8
-                    IconButton {
-                        icon: AudioService.icon
-                        onClicked: AudioService.toggleMute()
-                    }
-                    M3Slider {
-                        Layout.fillWidth: true
-                        value: AudioService.muted ? 0 : AudioService.volume
-                        onMoved: v => AudioService.setVolume(v)
-                    }
-                    Text {
-                        Layout.preferredWidth: 40
-                        horizontalAlignment: Text.AlignRight
-                        text: AudioService.muted ? "Muted" : `${Math.round(AudioService.volume * 100)}%`
-                        color: Theme.m3onSurfaceVariant
-                        font.family: Theme.font
-                        font.pixelSize: Theme.labelMedium
-                    }
+                    Layout.topMargin: 4
+                    Layout.bottomMargin: 8
+                    icon: AudioService.icon
+                    value: AudioService.muted ? 0 : AudioService.volume
+                    onMoved: v => AudioService.setVolume(v)
+                    onIconClicked: AudioService.toggleMute()
                 }
 
                 Repeater {
@@ -74,26 +62,14 @@ Item {
                     text: "Microphone"
                 }
 
-                RowLayout {
+                M3Slider {
                     Layout.fillWidth: true
-                    spacing: 8
-                    IconButton {
-                        icon: AudioService.micIcon
-                        onClicked: AudioService.toggleMicMute()
-                    }
-                    M3Slider {
-                        Layout.fillWidth: true
-                        value: AudioService.micMuted ? 0 : AudioService.micVolume
-                        onMoved: v => AudioService.setMicVolume(v)
-                    }
-                    Text {
-                        Layout.preferredWidth: 40
-                        horizontalAlignment: Text.AlignRight
-                        text: AudioService.micMuted ? "Muted" : `${Math.round(AudioService.micVolume * 100)}%`
-                        color: Theme.m3onSurfaceVariant
-                        font.family: Theme.font
-                        font.pixelSize: Theme.labelMedium
-                    }
+                    Layout.topMargin: 4
+                    Layout.bottomMargin: 8
+                    icon: AudioService.micIcon
+                    value: AudioService.micMuted ? 0 : AudioService.micVolume
+                    onMoved: v => AudioService.setMicVolume(v)
+                    onIconClicked: AudioService.toggleMicMute()
                 }
 
                 Repeater {

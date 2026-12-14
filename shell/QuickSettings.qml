@@ -118,16 +118,12 @@ Popout {
                 Layout.fillWidth: true
                 spacing: 4
 
-                IconButton {
-                    icon: AudioService.icon
-                    onClicked: AudioService.toggleMute()
-                }
                 M3Slider {
                     Layout.fillWidth: true
-                    Layout.leftMargin: 4
-                    Layout.rightMargin: 4
+                    icon: AudioService.icon
                     value: AudioService.muted ? 0 : AudioService.volume
                     onMoved: v => AudioService.setVolume(v)
+                    onIconClicked: AudioService.toggleMute()
                 }
                 IconButton {
                     icon: "chevron_right"
