@@ -67,8 +67,8 @@ PanelWindow {
             Rectangle {
                 implicitWidth: 48
                 implicitHeight: 44
-                radius: LauncherState.open ? 14 : 22
-                color: LauncherState.open ? Theme.m3primary : Theme.m3surfaceContainerHighest
+                radius: Popouts.launcher ? 14 : 22
+                color: Popouts.launcher ? Theme.m3primary : Theme.m3surfaceContainerHighest
                 Behavior on radius { NumberAnimation { duration: Theme.durationMedium; easing.type: Easing.OutCubic } }
                 Behavior on color { ColorAnimation { duration: Theme.durationShort } }
 
@@ -77,12 +77,12 @@ PanelWindow {
                     icon: "apps"
                     size: 24
                     filled: true
-                    color: LauncherState.open ? Theme.m3onPrimary : Theme.m3primary
+                    color: Popouts.launcher ? Theme.m3onPrimary : Theme.m3primary
                 }
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: LauncherState.toggle()
+                    onClicked: Popouts.toggle("launcher")
                 }
             }
 
@@ -110,7 +110,7 @@ PanelWindow {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: LauncherState.open = true
+                    onClicked: Popouts.open("launcher")
                 }
             }
 
@@ -140,20 +140,39 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 8
 
-            // Status chip. TODO: real network / volume / battery state
-            // (Quickshell.Services.Pipewire, .UPower, NetworkManager).
+            // Status chip: opens quick settings.
+            // TODO: real volume and battery (Quickshell.Services.Pipewire, .UPower).
             Rectangle {
+                id: statusChip
+                readonly property color fg: Popouts.quickSettings ? Theme.m3onPrimaryContainer : Theme.m3onSurface
                 implicitHeight: 44
                 implicitWidth: statusRow.implicitWidth + 32
                 radius: 22
-                color: Theme.m3surfaceContainerHighest
+                color: Popouts.quickSettings ? Theme.m3primaryContainer : Theme.m3surfaceContainerHighest
+                Behavior on color { ColorAnimation { duration: Theme.durationShort } }
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: parent.radius
+                    color: statusChip.fg
+                    opacity: chipMouse.pressed ? 0.12 : chipMouse.containsMouse ? 0.08 : 0
+                }
+
                 RowLayout {
                     id: statusRow
                     anchors.centerIn: parent
                     spacing: 12
-                    MaterialIcon { icon: "wifi"; size: 18 }
-                    MaterialIcon { icon: "volume_up"; size: 18 }
-                    MaterialIcon { icon: "battery_full"; size: 18 }
+                    MaterialIcon { icon: Network.icon; size: 18; color: statusChip.fg }
+                    MaterialIcon { icon: "volume_up"; size: 18; color: statusChip.fg }
+                    MaterialIcon { icon: "battery_full"; size: 18; color: statusChip.fg }
+                }
+
+                MouseArea {
+                    id: chipMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Popouts.toggle("quicksettings")
                 }
             }
 

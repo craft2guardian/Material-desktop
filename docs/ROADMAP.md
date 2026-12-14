@@ -9,8 +9,11 @@
 - [x] Test on real hardware and fix what breaks
 
 ## 0.2: system status
-- [ ] Quick settings panel: Wi-Fi, Bluetooth, volume, brightness, night light
-- [ ] Real status icons in the taskbar (PipeWire, UPower, NetworkManager)
+- [x] Quick settings panel with animated open, Wi-Fi menu
+- [ ] Quick settings: sound, battery, Bluetooth, Do not disturb, night light
+- [ ] Quick settings: edit tiles, settings button
+- [x] Real Wi-Fi icon in the taskbar
+- [ ] Real volume and battery icons (PipeWire, UPower)
 - [ ] Notification server and notification centre
 - [ ] System tray (StatusNotifierItem)
 - [ ] Window previews on taskbar hover

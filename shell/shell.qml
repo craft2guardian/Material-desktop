@@ -24,9 +24,13 @@ ShellRoot {
         }
     }
 
-    // The launcher opens on the first monitor.
-    // TODO: open it on the monitor that has the pointer.
+    // Popups open on the first monitor.
+    // TODO: open them on the monitor that has the pointer.
     Launcher {
+        screen: Quickshell.screens[0]
+    }
+
+    QuickSettings {
         screen: Quickshell.screens[0]
     }
 }

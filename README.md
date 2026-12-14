@@ -18,6 +18,11 @@ and shared by the shell, window title bars and menus.
   Full-width or floating.
 - **Launcher**: search, pinned apps, all apps, keyboard navigation, and
   a user / power menu.
+- **Quick settings**: opens from the status chip. Tiles for Wi-Fi
+  (working), Bluetooth, Do not disturb and Night light (coming), and a
+  full Wi-Fi menu: scan, connect with a password, disconnect, forget.
+- **Animated popups**: the launcher and quick settings grow in from the
+  taskbar with Material 3 easing; quick settings pages slide.
 - **Window theme for labwc**: Material 3 title bars with round
   minimise / maximise / close buttons, plus menus and window switcher.
 - **Wallpaper**: drawn by the shell, with a cross-fade when it changes.
@@ -46,6 +51,7 @@ matugen: wallpaper → colours → shell + labwc theme  ← matugen/
 | matugen | Colours from your wallpaper |
 | Material Symbols Rounded font | Icons |
 | Roboto Flex font | Text (falls back to your default font) |
+| NetworkManager (nmcli) | Wi-Fi in quick settings |
 | python3 | Generates the title-bar buttons |
 | swaylock | Lock screen (optional; set in `shell/Config.qml`) |
 
@@ -81,6 +87,7 @@ To run the shell by hand (e.g. while developing): `qs -c material-desktop`
 | Key | Action |
 |---|---|
 | Super (tap) or Super+Space | Open / close the launcher |
+| Esc | Close a popup |
 | Super+Left / Right | Snap window to half the screen |
 | Super+Up | Maximise / restore |
 | Super+Down | Minimise |
@@ -98,6 +105,9 @@ shell/            Quickshell (QML) shell
   shell.qml       entry point
   Taskbar.qml     taskbar
   Launcher.qml    launcher
+  QuickSettings.qml  quick settings panel (WifiPage.qml: Wi-Fi menu)
+  Popout.qml      shared animated popup window
+  Network.qml     Wi-Fi state and actions (nmcli)
   Wallpaper.qml   wallpaper layer
   WallpaperService.qml  current wallpaper + IPC to change it
   assets/         default wallpaper

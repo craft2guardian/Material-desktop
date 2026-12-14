@@ -1,0 +1,64 @@
+pragma Singleton
+
+// Which popup is open. Only one at a time: opening one closes the other.
+//
+// IPC (for key bindings):
+//   qs -c material-desktop ipc call launcher toggle
+//   qs -c material-desktop ipc call quicksettings toggle
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+Singleton {
+    id: root
+
+    // "" | "launcher" | "quicksettings"
+    property string current: ""
+
+    readonly property bool launcher: current === "launcher"
+    readonly property bool quickSettings: current === "quicksettings"
+
+    function toggle(name: string) {
+        current = current === name ? "" : name;
+    }
+
+    function open(name: string) {
+        current = name;
+    }
+
+    function close() {
+        current = "";
+    }
+
+    IpcHandler {
+        target: "launcher"
+
+        function toggle(): void {
+            root.toggle("launcher");
+        }
+
+        function show(): void {
+            root.open("launcher");
+        }
+
+        function hide(): void {
+            root.close();
+        }
+    }
+
+    IpcHandler {
+        target: "quicksettings"
+
+        function toggle(): void {
+            root.toggle("quicksettings");
+        }
+
+        function show(): void {
+            root.open("quicksettings");
+        }
+
+        function hide(): void {
+            root.close();
+        }
+    }
+}
