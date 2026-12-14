@@ -113,16 +113,58 @@ cp "$REPO/scripts/gen-labwc-buttons.py" "$REPO/scripts/set-colours.sh" "$REPO/sc
 cp "$REPO/matugen/templates/"* "$CONFIG/material-desktop/matugen/"
 say "Scripts and colour templates copied to $CONFIG/material-desktop"
 
-# 4. labwc config (only if missing)
+# 4. labwc config
+#    rc.xml: new installs get the starter config. Existing ones get any
+#    Material Desktop shortcuts they're missing (your own bindings are
+#    never replaced; a backup is kept as rc.xml.before-material-desktop).
+#    autostart: missing Material Desktop lines are added to yours.
 mkdir -p "$CONFIG/labwc"
-for f in rc.xml autostart; do
-    if [ -e "$CONFIG/labwc/$f" ]; then
-        say "Kept your $CONFIG/labwc/$f — compare with $REPO/labwc/config/$f"
+if [ -e "$CONFIG/labwc/rc.xml" ]; then
+    if result="$(XDG_CONFIG_HOME="$CONFIG" python3 "$REPO/scripts/labwc-settings.py" merge "$REPO/labwc/config/rc.xml")"; then
+        python3 - "$result" <<'PY'
+import json, sys
+r = json.loads(sys.argv[1])
+names = {
+    "Super_L": "Super", "W-space": "Super+Space", "C-space": "Ctrl+Space",
+    "W-Left": "Super+Left", "W-Right": "Super+Right", "W-Up": "Super+Up", "W-Down": "Super+Down",
+    "W-s": "Super+S",
+}
+nice = lambda keys: ", ".join(names.get(k, k.replace("XF86", "")) for k in keys)
+if r["added"]:
+    print(f"  Added to your labwc config: {nice(r['added'])}")
+if r["removed"]:
+    print(f"  Removed old Material Desktop shortcuts: {nice(r['removed'])}")
+if r["kept"]:
+    print(f"  Kept your own bindings for: {nice(r['kept'])} (Material Desktop's version of these isn't active)")
+if not (r["added"] or r["removed"] or r["kept"]):
+    print("  Your labwc config already has everything")
+PY
     else
-        cp "$REPO/labwc/config/$f" "$CONFIG/labwc/$f"
-        say "Installed $CONFIG/labwc/$f"
+        say "Couldn't update $CONFIG/labwc/rc.xml; compare it with $REPO/labwc/config/rc.xml"
     fi
-done
+else
+    cp "$REPO/labwc/config/rc.xml" "$CONFIG/labwc/rc.xml"
+    say "Installed $CONFIG/labwc/rc.xml"
+fi
+
+if [ -e "$CONFIG/labwc/autostart" ]; then
+    # Add each command line from the starter autostart that's missing.
+    added_lines=0
+    while IFS= read -r line; do
+        case "$line" in ""|\#*) continue ;; esac
+        cmd="${line%% *}"
+        if ! grep -q -- "$cmd" "$CONFIG/labwc/autostart"; then
+            printf '\n# Added by Material Desktop\n%s\n' "$line" >> "$CONFIG/labwc/autostart"
+            added_lines=$((added_lines + 1))
+        fi
+    done < "$REPO/labwc/config/autostart"
+    if [ "$added_lines" -gt 0 ]; then
+        say "Added $added_lines line(s) to $CONFIG/labwc/autostart"
+    fi
+else
+    cp "$REPO/labwc/config/autostart" "$CONFIG/labwc/autostart"
+    say "Installed $CONFIG/labwc/autostart"
+fi
 
 # 5. matugen config (only if missing)
 mkdir -p "$CONFIG/matugen"

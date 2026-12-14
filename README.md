@@ -112,7 +112,14 @@ The installer first lists any missing system packages (polkit,
 wlr-randr, brightnessctl, gammastep, …) and installs them with `sudo`
 if you agree (`--yes` to skip the question, `--no-deps` to skip the
 step). Then it links the shell into `~/.config/quickshell/material-desktop`
-and copies the theme and templates. It won't overwrite an existing
+and copies the theme and templates.
+
+If you already have a labwc config, the installer adds Material
+Desktop's keyboard shortcuts to it (launcher, search, snapping,
+brightness and volume keys) without replacing any of your own
+bindings; it tells you about any key it left alone because you already
+use it. Missing lines are added to your labwc `autostart` too. Your
+original `rc.xml` is backed up once as `rc.xml.before-material-desktop`. It won't overwrite an existing
 labwc or matugen config; it tells you what to merge instead.
 
 Then log in to a **labwc** session. The installer makes your first

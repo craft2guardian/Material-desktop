@@ -10,6 +10,8 @@ rc.xml.before-material-desktop.
 usage:
   labwc-settings.py get                      print current values as JSON
   labwc-settings.py set KEY=VALUE [...]      change values, then reload
+  labwc-settings.py merge STARTER_RC_XML     add Material Desktop's keybinds
+                                             (and theme, if none) to yours
 
 keys:
   mouse.naturalScroll mouse.leftHanded mouse.pointerSpeed mouse.accelProfile
@@ -114,8 +116,18 @@ def magnifier_keys_present(root):
     return "ZoomIn" in actions
 
 
+def ensure_default_keybinds(kb):
+    """If a <keyboard> has no keybinds of its own, labwc uses its built-in
+    ones. Adding even one keybind would replace them all, so put
+    <default /> in first to keep them."""
+    if kb.find("default") is None and kb.find("keybind") is None:
+        kb.insert(0, ET.Element("default"))
+
+
 def set_magnifier_keys(root, on):
     kb = child(root, "keyboard", create=True)
+    if on:
+        ensure_default_keybinds(kb)
     for k in list(kb.findall("keybind")):
         if any(a.get("name") in ("ZoomIn", "ZoomOut", "ToggleMagnify") for a in k.findall("action")):
             kb.remove(k)
@@ -240,11 +252,76 @@ def cmd_set(pairs):
         pass
 
 
+def keybind_sig(k):
+    """What a keybind does, for comparing two of them."""
+    return [(a.get("name"), a.get("command")) for a in k.findall("action")]
+
+
+def is_ours(k):
+    return any("material-desktop" in (a.get("command") or "") for a in k.findall("action"))
+
+
+def cmd_merge(template_path):
+    """Add Material Desktop's keybinds (and theme, if you have none) from
+    the starter rc.xml to yours, without overriding your own bindings."""
+    template = ET.parse(template_path).getroot()
+    tree = load_rc()
+    root = tree.getroot()
+    changed = False
+    added, kept, removed = [], [], []
+
+    tkb = template.find("keyboard")
+    if tkb is not None:
+        kb = child(root, "keyboard", create=True)
+        wanted = {(k.get("key"), k.get("onRelease", "no")): k for k in tkb.findall("keybind")}
+
+        # Remove Material Desktop bindings that are no longer in the
+        # template (e.g. a shortcut that has moved to another key).
+        for k in list(kb.findall("keybind")):
+            if is_ours(k) and (k.get("key"), k.get("onRelease", "no")) not in wanted:
+                kb.remove(k)
+                removed.append(k.get("key"))
+                changed = True
+
+        have = {(k.get("key"), k.get("onRelease", "no")): k for k in kb.findall("keybind")}
+        for sig, tk in wanted.items():
+            mine = have.get(sig)
+            if mine is None:
+                ensure_default_keybinds(kb)
+                kb.append(tk)
+                added.append(sig[0])
+                changed = True
+            elif keybind_sig(mine) != keybind_sig(tk):
+                kept.append(sig[0])
+
+    # Theme: only if you haven't chosen one.
+    ttheme = template.find("theme")
+    theme = root.find("theme")
+    if ttheme is not None and (theme is None or get_text(theme, "name") is None):
+        if theme is not None:
+            root.remove(theme)
+        root.insert(0, ttheme)
+        added.append("theme Material-desktop")
+        changed = True
+
+    if changed:
+        save_rc(tree)
+        try:
+            subprocess.run(["labwc", "--reconfigure"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except OSError:
+            pass
+    print(json.dumps({"added": added, "kept": kept, "removed": removed}))
+
+
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("get", "set"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("get", "set", "merge"):
         sys.exit(__doc__)
     if sys.argv[1] == "get":
         cmd_get()
+    elif sys.argv[1] == "merge":
+        if len(sys.argv) != 3:
+            sys.exit("usage: labwc-settings.py merge STARTER_RC_XML")
+        cmd_merge(sys.argv[2])
     else:
         cmd_set(sys.argv[2:])
 
