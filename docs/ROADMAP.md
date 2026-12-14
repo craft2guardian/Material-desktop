@@ -18,11 +18,12 @@ it's planned as one app rather than separate tools.
 - [x] Quick settings panel: opens from the taskbar, animated, 2×2 tiles
 - [x] Wi-Fi: on/off, scan, connect with password, disconnect, forget; live taskbar icon *(untested)*
 - [ ] Your Canva design applied to the panel
-- [ ] Sound: volume slider, mute, output and input device picker (PipeWire)
+- [x] Sound: volume slider, mute, output and input device picker (PipeWire) *(untested)*
 - [ ] Brightness slider (brightnessctl / backlight)
 - [ ] On-screen volume and brightness indicators, plus media keys
-- [ ] Battery: taskbar icon and percentage, charging state, time left, power profiles (UPower)
-- [ ] Bluetooth: on/off, device list, pair and connect (BlueZ)
+- [x] Battery: taskbar icon and percentage, charging state, time left, health, power modes (UPower) *(untested)*
+- [x] Bluetooth: on/off, scan, pair, connect, disconnect, forget, device battery (BlueZ) *(untested)*
+- [ ] Bluetooth: pairing devices that need a PIN (needs a BlueZ agent)
 - [ ] Do not disturb and Night light tiles
 - [ ] Edit tiles (reorder, add, remove) and the settings button
 - [ ] System tray for background apps (StatusNotifierItem)

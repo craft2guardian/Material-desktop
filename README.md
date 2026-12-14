@@ -18,9 +18,13 @@ and shared by the shell, window title bars and menus.
   Full-width or floating.
 - **Launcher**: search, pinned apps, all apps, keyboard navigation, and
   a user / power menu.
-- **Quick settings**: opens from the status chip. Tiles for Wi-Fi
-  (working), Bluetooth, Do not disturb and Night light (coming), and a
-  full Wi-Fi menu: scan, connect with a password, disconnect, forget.
+- **Quick settings**: opens from the status chip (scroll on the chip to
+  change volume). Tiles for Wi-Fi, Bluetooth and power mode, a volume
+  slider and a battery chip, each with its own page:
+  - Wi-Fi: scan, connect with a password, disconnect, forget
+  - Bluetooth: pair, connect, disconnect, forget; device battery levels
+  - Sound: output and microphone volume, mute, device picker
+  - Battery: charge, time left, health, power mode
 - **Animated popups**: the launcher and quick settings grow in from the
   taskbar with Material 3 easing; quick settings pages slide.
 - **Window theme for labwc**: Material 3 title bars with round
@@ -51,7 +55,11 @@ matugen: wallpaper → colours → shell + labwc theme  ← matugen/
 | matugen | Colours from your wallpaper |
 | Material Symbols Rounded font | Icons |
 | Roboto Flex font | Text (falls back to your default font) |
-| NetworkManager (nmcli) | Wi-Fi in quick settings |
+| quickshell 0.2 or newer | Needed for the Bluetooth module |
+| NetworkManager (nmcli) | Wi-Fi |
+| PipeWire | Sound |
+| BlueZ | Bluetooth |
+| UPower, power-profiles-daemon (or tuned-ppd) | Battery and power mode |
 | python3 | Generates the title-bar buttons |
 | swaylock | Lock screen (optional; set in `shell/Config.qml`) |
 
@@ -108,6 +116,9 @@ shell/            Quickshell (QML) shell
   QuickSettings.qml  quick settings panel (WifiPage.qml: Wi-Fi menu)
   Popout.qml      shared animated popup window
   Network.qml     Wi-Fi state and actions (nmcli)
+  AudioService.qml, BluetoothService.qml, BatteryService.qml
+                  sound, Bluetooth and battery state and actions
+  *Page.qml       quick settings detail pages
   Wallpaper.qml   wallpaper layer
   WallpaperService.qml  current wallpaper + IPC to change it
   assets/         default wallpaper
@@ -131,3 +142,10 @@ GPL-3.0-or-later. See [LICENSE](LICENSE).
 
 The default wallpaper is original artwork made by
 `scripts/make-default-wallpaper.py`, under the same licence.
+
+## Known limitations
+
+- **Bluetooth devices that need a PIN or passkey** (some keyboards and
+  phones) can't be paired from the shell yet, because Quickshell doesn't
+  support authenticated pairing. Pair them once with `bluetoothctl` or
+  Blueman; after that they connect from quick settings as normal.

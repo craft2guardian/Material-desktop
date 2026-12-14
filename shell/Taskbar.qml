@@ -140,8 +140,8 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 8
 
-            // Status chip: opens quick settings.
-            // TODO: real volume and battery (Quickshell.Services.Pipewire, .UPower).
+            // Status chip: Wi-Fi, Bluetooth (when connected), volume and
+            // battery. Click for quick settings; scroll to change volume.
             Rectangle {
                 id: statusChip
                 readonly property color fg: Popouts.quickSettings ? Theme.m3onPrimaryContainer : Theme.m3onSurface
@@ -163,8 +163,30 @@ PanelWindow {
                     anchors.centerIn: parent
                     spacing: 12
                     MaterialIcon { icon: Network.icon; size: 18; color: statusChip.fg }
-                    MaterialIcon { icon: "volume_up"; size: 18; color: statusChip.fg }
-                    MaterialIcon { icon: "battery_full"; size: 18; color: statusChip.fg }
+                    MaterialIcon {
+                        visible: BluetoothService.connected.length > 0
+                        icon: "bluetooth_connected"
+                        size: 18
+                        color: statusChip.fg
+                    }
+                    MaterialIcon { icon: AudioService.icon; size: 18; color: statusChip.fg }
+                    RowLayout {
+                        visible: BatteryService.available
+                        spacing: 2
+                        MaterialIcon {
+                            icon: BatteryService.icon
+                            size: 18
+                            filled: true
+                            color: BatteryService.low ? Theme.m3error : statusChip.fg
+                        }
+                        Text {
+                            text: `${Math.round(BatteryService.percent)}%`
+                            color: statusChip.fg
+                            font.family: Theme.font
+                            font.pixelSize: Theme.labelMedium
+                            font.weight: Font.Medium
+                        }
+                    }
                 }
 
                 MouseArea {
@@ -173,6 +195,7 @@ PanelWindow {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: Popouts.toggle("quicksettings")
+                    onWheel: e => AudioService.changeVolume(e.angleDelta.y > 0 ? 0.05 : -0.05)
                 }
             }
 

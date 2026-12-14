@@ -1,9 +1,12 @@
 // Quick settings panel: opens from the taskbar's status chip.
-// Main page: 2x2 tiles, then edit / settings buttons.
-// Tile chevrons open detail pages (Wi-Fi so far), which slide in.
+//
+// Main page (from the design sketch): 2x2 tiles, volume slider, then a
+// battery chip with edit / settings buttons. Chevrons open detail pages
+// (Wi-Fi, Bluetooth, Sound, Battery), which slide in.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Services.UPower
 import Quickshell.Wayland
 
 Popout {
@@ -12,10 +15,19 @@ Popout {
     shown: Popouts.quickSettings
     alignRight: true
     cardWidth: 400
-    cardHeight: page === "wifi" ? 520 : mainPage.implicitHeight + 32
+    cardHeight: {
+        switch (page) {
+        case "battery":
+            return 340;
+        case "main":
+            return mainCol.implicitHeight + 32;
+        default:
+            return 520;
+        }
+    }
     WlrLayershell.namespace: "material-desktop-quicksettings"
 
-    // "main" | "wifi"
+    // "main" | "wifi" | "bluetooth" | "sound" | "battery"
     property string page: "main"
 
     function openPage(name) {
@@ -24,106 +36,209 @@ Popout {
             Network.scan();
     }
 
+    // Scan for Bluetooth devices only while that page is showing.
+    onPageChanged: BluetoothService.setScanning(shown && page === "bluetooth")
+
     onShownChanged: {
         if (shown) {
             page = "main";
             Network.refresh();
+        } else {
+            BluetoothService.setScanning(false);
         }
     }
+
+    readonly property int tileWidth: (cardWidth - 40) / 2
 
     // --- Main page --------------------------------------------------------
 
-    ColumnLayout {
-        id: mainPage
+    QsPage {
+        name: "main"
+        current: qs.page
+        anchors.fill: parent
 
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.margins: 16
-        spacing: 12
+        ColumnLayout {
+            id: mainCol
 
-        // Shared-axis transition: slides left and fades as a page opens.
-        opacity: qs.page === "main" ? 1 : 0
-        visible: opacity > 0
-        transform: Translate {
-            x: qs.page === "main" ? 0 : -40
-            Behavior on x { NumberAnimation { duration: 300; easing.type: Easing.OutQuint } }
-        }
-        Behavior on opacity { NumberAnimation { duration: 200 } }
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.margins: 16
+            spacing: 12
 
-        Grid {
-            columns: 2
-            spacing: 8
+            Grid {
+                columns: 2
+                spacing: 8
 
-            QsTile {
-                width: (qs.cardWidth - 40) / 2
-                icon: Network.icon
-                title: "Wi-Fi"
-                subtitle: Network.statusText
-                active: Network.enabled
-                available: Network.available
-                hasDetails: true
-                onToggled: Network.setEnabled(!Network.enabled)
-                onOpened: qs.openPage("wifi")
+                QsTile {
+                    width: qs.tileWidth
+                    icon: Network.icon
+                    title: "Wi-Fi"
+                    subtitle: Network.statusText
+                    active: Network.enabled
+                    available: Network.available
+                    hasDetails: true
+                    onToggled: Network.setEnabled(!Network.enabled)
+                    onOpened: qs.openPage("wifi")
+                }
+
+                QsTile {
+                    width: qs.tileWidth
+                    icon: BluetoothService.icon
+                    title: "Bluetooth"
+                    subtitle: BluetoothService.statusText
+                    active: BluetoothService.enabled
+                    available: BluetoothService.available
+                    hasDetails: true
+                    onToggled: BluetoothService.setEnabled(!BluetoothService.enabled)
+                    onOpened: qs.openPage("bluetooth")
+                }
+
+                QsTile {
+                    width: qs.tileWidth
+                    icon: BatteryService.currentProfile.icon
+                    title: "Power mode"
+                    subtitle: BatteryService.currentProfile.label
+                    active: BatteryService.profile !== PowerProfile.Balanced
+                    onToggled: BatteryService.nextProfile()
+                }
+
+                // TODO: notifications (milestone 3).
+                QsTile {
+                    width: qs.tileWidth
+                    icon: "do_not_disturb_on"
+                    title: "Do not disturb"
+                    subtitle: "Coming soon"
+                    available: false
+                }
             }
 
-            // TODO: make these work (BlueZ, notifications, wlsunset/gammastep).
-            QsTile {
-                width: (qs.cardWidth - 40) / 2
-                icon: "bluetooth"
-                title: "Bluetooth"
-                subtitle: "Coming soon"
-                available: false
+            // Volume
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 4
+
+                IconButton {
+                    icon: AudioService.icon
+                    onClicked: AudioService.toggleMute()
+                }
+                M3Slider {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 4
+                    Layout.rightMargin: 4
+                    value: AudioService.muted ? 0 : AudioService.volume
+                    onMoved: v => AudioService.setVolume(v)
+                }
+                IconButton {
+                    icon: "chevron_right"
+                    onClicked: qs.openPage("sound")
+                }
             }
 
-            QsTile {
-                width: (qs.cardWidth - 40) / 2
-                icon: "do_not_disturb_on"
-                title: "Do not disturb"
-                subtitle: "Coming soon"
-                available: false
-            }
+            // Footer: battery chip, edit, settings
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 4
 
-            QsTile {
-                width: (qs.cardWidth - 40) / 2
-                icon: "nightlight"
-                title: "Night light"
-                subtitle: "Coming soon"
-                available: false
-            }
-        }
+                Rectangle {
+                    id: batteryChip
+                    visible: BatteryService.available
+                    implicitHeight: 40
+                    implicitWidth: batteryRow.implicitWidth + 28
+                    radius: 20
+                    color: Theme.m3surfaceContainerHighest
 
-        // Edit tiles / settings (from the sketch). TODO: wire up.
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 4
+                    Rectangle {
+                        anchors.fill: parent
+                        radius: parent.radius
+                        color: Theme.m3onSurface
+                        opacity: batteryMouse.pressed ? 0.12 : batteryMouse.containsMouse ? 0.08 : 0
+                    }
 
-            Item { Layout.fillWidth: true }
+                    RowLayout {
+                        id: batteryRow
+                        anchors.centerIn: parent
+                        spacing: 8
+                        MaterialIcon {
+                            icon: BatteryService.icon
+                            size: 18
+                            filled: true
+                            color: BatteryService.low ? Theme.m3error : Theme.m3onSurface
+                        }
+                        Text {
+                            text: BatteryService.timeText !== "" && !BatteryService.full
+                                ? `${Math.round(BatteryService.percent)}% · ${BatteryService.timeText}`
+                                : `${Math.round(BatteryService.percent)}%`
+                            color: Theme.m3onSurface
+                            font.family: Theme.font
+                            font.pixelSize: Theme.labelMedium
+                            font.weight: Font.Medium
+                        }
+                    }
 
-            IconButton {
-                icon: "edit"
-                opacity: 0.5
-            }
-            IconButton {
-                icon: "settings"
-                opacity: 0.5
+                    MouseArea {
+                        id: batteryMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: qs.openPage("battery")
+                    }
+                }
+
+                Item { Layout.fillWidth: true }
+
+                // From the sketch. TODO: edit tiles, open the Settings app.
+                IconButton {
+                    icon: "edit"
+                    opacity: 0.5
+                }
+                IconButton {
+                    icon: "settings"
+                    opacity: 0.5
+                }
             }
         }
     }
 
-    // --- Wi-Fi page ------------------------------------------------------
+    // --- Detail pages -----------------------------------------------------
 
-    WifiPage {
+    QsPage {
+        name: "wifi"
+        current: qs.page
         anchors.fill: parent
-
-        opacity: qs.page === "wifi" ? 1 : 0
-        visible: opacity > 0
-        transform: Translate {
-            x: qs.page === "wifi" ? 0 : 40
-            Behavior on x { NumberAnimation { duration: 300; easing.type: Easing.OutQuint } }
+        WifiPage {
+            anchors.fill: parent
+            onBack: qs.page = "main"
         }
-        Behavior on opacity { NumberAnimation { duration: 200 } }
+    }
 
-        onBack: qs.page = "main"
+    QsPage {
+        name: "bluetooth"
+        current: qs.page
+        anchors.fill: parent
+        BluetoothPage {
+            anchors.fill: parent
+            onBack: qs.page = "main"
+        }
+    }
+
+    QsPage {
+        name: "sound"
+        current: qs.page
+        anchors.fill: parent
+        SoundPage {
+            anchors.fill: parent
+            onBack: qs.page = "main"
+        }
+    }
+
+    QsPage {
+        name: "battery"
+        current: qs.page
+        anchors.fill: parent
+        BatteryPage {
+            anchors.fill: parent
+            onBack: qs.page = "main"
+        }
     }
 }
