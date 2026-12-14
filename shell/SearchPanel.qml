@@ -1,4 +1,4 @@
-// The search window (opens from the taskbar's search pill, or Super+S).
+// The search window (opens from the taskbar's search pill, or Ctrl+Space).
 // Separate from the start menu: one box searches apps, settings, files,
 // does sums and runs commands. Results on the left, a preview with
 // actions on the right. ↑/↓ to move, Enter to open, Esc to close.

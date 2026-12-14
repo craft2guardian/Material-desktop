@@ -44,7 +44,7 @@
     <keybind key="W-space">
       <action name="Execute" command="qs -c material-desktop ipc call launcher toggle" />
     </keybind>
-    <keybind key="W-s">
+    <keybind key="C-space">
       <action name="Execute" command="qs -c material-desktop ipc call search toggle" />
     </keybind>
 

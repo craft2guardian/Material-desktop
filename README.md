@@ -18,7 +18,7 @@ and shared by the shell, window title bars and menus.
   Full-width or floating.
 - **Launcher**: search, pinned apps, all apps, keyboard navigation, and
   a user / power menu.
-- **Search window** (search pill on the taskbar, or Super+S), separate
+- **Search window** (search pill on the taskbar, or Ctrl+Space), separate
   from the start menu: apps, settings pages, files in your home folder,
   a calculator (Enter copies the answer), `> command` to run something,
   and web search, with a preview pane and actions (open, open folder,
@@ -132,7 +132,7 @@ To run the shell by hand (e.g. while developing): `qs -c material-desktop`
 | Key | Action |
 |---|---|
 | Super (tap) or Super+Space | Open / close the launcher |
-| Super+S | Open / close search |
+| Ctrl+Space | Open / close search |
 | Esc | Close a popup |
 | Brightness / volume keys | Change brightness / volume (starter config) |
 | Super+Left / Right | Snap window to half the screen |

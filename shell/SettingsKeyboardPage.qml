@@ -287,7 +287,7 @@ Item {
                     model: [
                         { keys: "Super", action: "Open the launcher" },
                         { keys: "Super + Space", action: "Open the launcher" },
-                        { keys: "Super + S", action: "Search apps, settings and files" },
+                        { keys: "Ctrl + Space", action: "Search apps, settings and files" },
                         { keys: "Super + ← / →", action: "Snap window to the left / right half" },
                         { keys: "Super + ↑ / ↓", action: "Maximise / minimise" },
                         { keys: "Alt + Tab", action: "Switch windows" },
