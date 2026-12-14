@@ -1,31 +1,74 @@
 # Roadmap
 
-## 0.1: taskbar and launcher (this commit)
-- [x] Taskbar: start button, search pill, pinned + running apps, clock
-- [x] Launcher: search, pinned, all apps, power menu, IPC toggle
-- [x] labwc Material 3 window theme with SVG buttons
-- [x] matugen colours for the shell and labwc
-- [x] Default wallpaper, drawn by the shell; `wallpaper set` IPC
-- [x] Test on real hardware and fix what breaks
+The checklist for a complete Material Desktop. Ticked items are built;
+"untested" means the code is in but hasn't been tried on real hardware.
 
-## 0.2: system status
-- [x] Quick settings panel with animated open, Wi-Fi menu
-- [ ] Quick settings: sound, battery, Bluetooth, Do not disturb, night light
-- [ ] Quick settings: edit tiles, settings button
-- [x] Real Wi-Fi icon in the taskbar
-- [ ] Real volume and battery icons (PipeWire, UPower)
-- [ ] Notification server and notification centre
-- [ ] System tray (StatusNotifierItem)
-- [ ] Window previews on taskbar hover
+Many features live as pages in the **Settings app** (milestone 4), so
+it's planned as one app rather than separate tools.
 
-## 0.3: the rest of a desktop
-- [ ] Lock screen (Quickshell session lock)
-- [ ] Desktop: wallpaper picker, desktop clock widget, light/dark mode
-- [ ] Settings app (pinned apps, taskbar style, wallpaper, colours)
-- [ ] GTK 3/4 and Qt colours from matugen (adw-gtk3, qt6ct)
-- [ ] On-screen volume / brightness indicators
+## 1. Foundation ✅
+- [x] labwc compositor with a Material 3 window theme (round title-bar buttons)
+- [x] Quickshell shell: taskbar with pinned and running apps, clock
+- [x] Launcher (start menu): search, pinned apps, all apps, power menu
+- [x] Default wallpaper, drawn by the shell
+- [x] Colours from the wallpaper (matugen) for the shell and window theme
+- [x] Animated popups (launcher, quick settings)
+
+## 2. Quick settings and system status
+- [x] Quick settings panel: opens from the taskbar, animated, 2×2 tiles
+- [x] Wi-Fi: on/off, scan, connect with password, disconnect, forget; live taskbar icon *(untested)*
+- [ ] Your Canva design applied to the panel
+- [ ] Sound: volume slider, mute, output and input device picker (PipeWire)
+- [ ] Brightness slider (brightnessctl / backlight)
+- [ ] On-screen volume and brightness indicators, plus media keys
+- [ ] Battery: taskbar icon and percentage, charging state, time left, power profiles (UPower)
+- [ ] Bluetooth: on/off, device list, pair and connect (BlueZ)
+- [ ] Do not disturb and Night light tiles
+- [ ] Edit tiles (reorder, add, remove) and the settings button
+- [ ] System tray for background apps (StatusNotifierItem)
+
+## 3. Notifications and lock screen
+- [ ] Notification server: Material pop-ups with actions and replies
+- [ ] Notification centre: history, grouped by app, clear all; calendar
+- [ ] Do not disturb mode
+- [ ] Lock screen: clock, password, notification count, media controls
+- [ ] Lock screen animations: blur in, unlock morph, wrong-password shake
+- [ ] Lock on idle and before sleep
+
+## 4. Settings app
+A normal window built in Quickshell, with a page per area.
+- [ ] App frame: sidebar, search, Material 3 layout
+- [ ] **Wallpaper**: picker with thumbnails, folders, fill modes, slideshow
+- [ ] **Colours and theme**: from the wallpaper or a chosen colour, presets, light/dark/auto; applied to the shell, window theme, and GTK and Qt apps
+- [ ] **Desktop layout**: taskbar position and style, pinned apps, launcher options
+- [ ] **Network, Bluetooth, Sound, Display, Power**: full versions of the quick settings
+- [ ] **System information**: CPU, RAM, GPU, disks, OS and kernel, live usage graphs
+- [ ] **Storage**: disks and partitions, usage by folder, clean caches and trash (UDisks2)
+- [ ] **App permissions**: camera, microphone, location, files and network per app, for Flatpak apps (portals / `flatpak override`)
+- [ ] **System update**: check for, list and install OS updates with progress (PackageKit / dnf)
+- [ ] **Update Material Desktop**: show the current version, check GitHub for a new one, update and restart the shell
+- [ ] Settings saved to a config file instead of `Config.qml`
+
+## 5. Windows and virtual desktops
+- [x] Snap with keys: Super+arrows *(labwc)*
+- [ ] Snap side by side by dragging to screen edges, with a Material preview
+- [ ] Snap layouts: hover the maximise button to pick halves, thirds or quarters
+- [ ] Alt+Tab switcher in Material style, with window previews
+- [ ] Taskbar: window previews on hover, grouped windows, right-click menu (close, pin)
+- [ ] Overview: all windows and virtual desktops at once
+- [ ] Virtual desktops: switcher on the taskbar, move windows between desktops, shortcuts
+- [ ] Multi-monitor: popups on the active screen, per-monitor taskbars and wallpapers
+
+## 6. Desktop
+- [ ] Global search: apps, files, settings, calculator and commands, from the launcher
+- [ ] Recent files in the launcher
+- [ ] Widgets: clock, weather, calendar, media player, system monitor, notes
+- [ ] Customisable desktop: add, move and resize widgets; saved layouts
+- [ ] Drag and drop: files onto the desktop and taskbar apps, drag apps to pin them, rearrange pinned apps
+- [ ] Desktop icons and right-click menu (optional)
 
 ## Later
-- [ ] Multi-monitor: launcher on the focused screen
-- [ ] Recent files in the launcher
+- [ ] Packages (Fedora COPR, Arch AUR)
+- [ ] Login screen theme (greetd)
+- [ ] Accessibility: full keyboard navigation, large text, high contrast
 - [ ] A custom compositor (Smithay or wlroots), if labwc becomes limiting
