@@ -14,7 +14,7 @@ log="$logdir/update.log"
 {
     echo "== $(date)"
     qs kill -c material-desktop
-    if cd "$repo" && git pull --ff-only origin main && ./install.sh; then
+    if cd "$repo" && git pull --ff-only origin main && ./install.sh --no-deps; then
         echo "Updated to $(git log -1 --format='%h %s')"
         status=0
     else

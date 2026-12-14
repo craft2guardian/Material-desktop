@@ -249,40 +249,45 @@ Item {
                     onClicked: page.picker = page.picker === "resolution" ? "" : "resolution"
 
                     MaterialIcon {
-                        icon: page.picker === "resolution" ? "expand_less" : "expand_more"
+                        icon: "expand_more"
                         color: Theme.m3onSurfaceVariant
+                        rotation: page.picker === "resolution" ? 180 : 0
+                        Behavior on rotation { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } }
                     }
                 }
 
-                Rectangle {
-                    visible: page.picker === "resolution" && (page.sel?.enabled ?? false)
-                    Layout.fillWidth: true
-                    implicitHeight: resList.implicitHeight + 16
-                    radius: 6
-                    color: Theme.m3surfaceContainer
+                Expander {
+                    expanded: page.picker === "resolution" && (page.sel?.enabled ?? false)
 
-                    ColumnLayout {
-                        id: resList
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.margins: 8
-                        spacing: 2
+                    Rectangle {
+                        Layout.fillWidth: true
+                        implicitHeight: resList.implicitHeight + 16
+                        radius: 6
+                        color: Theme.m3surfaceContainer
 
-                        Repeater {
-                            model: page.sel ? DisplayService.resolutions(page.sel) : []
-                            delegate: ChoiceRow {
-                                required property var modelData
-                                Layout.fillWidth: true
-                                icon: "aspect_ratio"
-                                title: `${modelData.w} × ${modelData.h}` + (modelData.preferred ? " (recommended)" : "")
-                                selected: page.selMode && page.selMode.w === modelData.w && page.selMode.h === modelData.h
-                                onClicked: {
-                                    // Keep the refresh rate if this resolution has it.
-                                    const rates = DisplayService.refreshRates(page.sel, modelData.w, modelData.h);
-                                    const m = rates.find(r => Math.abs(r.refresh - (page.selMode?.refresh ?? 0)) < 0.5) ?? rates[0];
-                                    page.picker = "";
-                                    DisplayService.apply(page.sel.name, { mode: DisplayService.modeString(m) });
+                        ColumnLayout {
+                            id: resList
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            anchors.margins: 8
+                            spacing: 2
+
+                            Repeater {
+                                model: page.sel ? DisplayService.resolutions(page.sel) : []
+                                delegate: ChoiceRow {
+                                    required property var modelData
+                                    Layout.fillWidth: true
+                                    icon: "aspect_ratio"
+                                    title: `${modelData.w} × ${modelData.h}` + (modelData.preferred ? " (recommended)" : "")
+                                    selected: page.selMode && page.selMode.w === modelData.w && page.selMode.h === modelData.h
+                                    onClicked: {
+                                        // Keep the refresh rate if this resolution has it.
+                                        const rates = DisplayService.refreshRates(page.sel, modelData.w, modelData.h);
+                                        const m = rates.find(r => Math.abs(r.refresh - (page.selMode?.refresh ?? 0)) < 0.5) ?? rates[0];
+                                        page.picker = "";
+                                        DisplayService.apply(page.sel.name, { mode: DisplayService.modeString(m) });
+                                    }
                                 }
                             }
                         }
@@ -302,37 +307,42 @@ Item {
 
                     MaterialIcon {
                         visible: refreshRow.clickable
-                        icon: page.picker === "refresh" ? "expand_less" : "expand_more"
+                        icon: "expand_more"
                         color: Theme.m3onSurfaceVariant
+                        rotation: page.picker === "refresh" ? 180 : 0
+                        Behavior on rotation { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } }
                     }
                 }
 
-                Rectangle {
-                    visible: page.picker === "refresh" && (page.sel?.enabled ?? false)
-                    Layout.fillWidth: true
-                    implicitHeight: rateList.implicitHeight + 16
-                    radius: 6
-                    color: Theme.m3surfaceContainer
+                Expander {
+                    expanded: page.picker === "refresh" && (page.sel?.enabled ?? false)
 
-                    ColumnLayout {
-                        id: rateList
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.margins: 8
-                        spacing: 2
+                    Rectangle {
+                        Layout.fillWidth: true
+                        implicitHeight: rateList.implicitHeight + 16
+                        radius: 6
+                        color: Theme.m3surfaceContainer
 
-                        Repeater {
-                            model: page.sel && page.selMode ? DisplayService.refreshRates(page.sel, page.selMode.w, page.selMode.h) : []
-                            delegate: ChoiceRow {
-                                required property var modelData
-                                Layout.fillWidth: true
-                                icon: "speed"
-                                title: `${modelData.refresh.toFixed(2)} Hz`
-                                selected: page.selMode && Math.abs(page.selMode.refresh - modelData.refresh) < 0.001
-                                onClicked: {
-                                    page.picker = "";
-                                    DisplayService.apply(page.sel.name, { mode: DisplayService.modeString(modelData) });
+                        ColumnLayout {
+                            id: rateList
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            anchors.margins: 8
+                            spacing: 2
+
+                            Repeater {
+                                model: page.sel && page.selMode ? DisplayService.refreshRates(page.sel, page.selMode.w, page.selMode.h) : []
+                                delegate: ChoiceRow {
+                                    required property var modelData
+                                    Layout.fillWidth: true
+                                    icon: "speed"
+                                    title: `${modelData.refresh.toFixed(2)} Hz`
+                                    selected: page.selMode && Math.abs(page.selMode.refresh - modelData.refresh) < 0.001
+                                    onClicked: {
+                                        page.picker = "";
+                                        DisplayService.apply(page.sel.name, { mode: DisplayService.modeString(modelData) });
+                                    }
                                 }
                             }
                         }

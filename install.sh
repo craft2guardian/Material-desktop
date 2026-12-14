@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Material Desktop installer.
-# Links the shell into Quickshell's config folder and copies the labwc
-# theme and matugen templates. Never overwrites an existing labwc or
+# Installs missing system packages (asks first), links the shell into
+# Quickshell's config folder and copies the labwc theme and matugen
+# templates. Never overwrites an existing labwc or
 # matugen config; it tells you what to merge instead.
 set -euo pipefail
 
@@ -11,7 +12,84 @@ DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 
 say() { printf '  %s\n' "$*"; }
 
+# Options:
+#   --no-deps   don't install system packages
+#   --yes       install missing packages without asking
+INSTALL_DEPS=1
+ASSUME_YES=0
+for arg in "$@"; do
+    case "$arg" in
+        --no-deps) INSTALL_DEPS=0 ;;
+        --yes|-y) ASSUME_YES=1 ;;
+    esac
+done
+
 echo "Installing Material Desktop from $REPO"
+
+# 0. System packages (only the missing ones, and only after asking)
+#
+#  polkit: lets the shell's password prompt grant admin rights (updates)
+#  wlr-randr, brightnessctl, gammastep: Display settings and Night light
+#  NetworkManager, bluez, upower, pipewire/wireplumber: quick settings
+#  libnotify: notify-send;  pciutils: graphics card name in About
+#  xdg-desktop-portal-*: file pickers and screen sharing for apps
+FEDORA_PKGS="labwc polkit wlr-randr brightnessctl gammastep NetworkManager bluez upower pipewire wireplumber libnotify python3 git pciutils swaylock xdg-desktop-portal-wlr xdg-desktop-portal-gtk"
+ARCH_PKGS="labwc polkit wlr-randr brightnessctl gammastep networkmanager bluez bluez-utils upower pipewire wireplumber libnotify python git pciutils swaylock xdg-desktop-portal-wlr xdg-desktop-portal-gtk pacman-contrib"
+
+install_deps() {
+    local missing=() pm=""
+    if command -v dnf >/dev/null; then
+        pm=dnf
+        for p in $FEDORA_PKGS; do rpm -q "$p" >/dev/null 2>&1 || missing+=("$p"); done
+    elif command -v pacman >/dev/null; then
+        pm=pacman
+        for p in $ARCH_PKGS; do pacman -Qi "$p" >/dev/null 2>&1 || missing+=("$p"); done
+    else
+        say "Unknown package manager; install the dependencies in README.md yourself."
+        return
+    fi
+
+    if [ ${#missing[@]} -eq 0 ]; then
+        say "System packages: all installed"
+    else
+        echo "  Missing system packages: ${missing[*]}"
+        local answer=y
+        if [ "$ASSUME_YES" -eq 0 ]; then
+            if [ -t 0 ]; then
+                read -r -p "  Install them now with sudo? [Y/n] " answer
+            else
+                answer=n
+                say "Not a terminal, so skipping. Run ./install.sh in a terminal to install them."
+            fi
+        fi
+        case "${answer:-y}" in
+            [Yy]*|"")
+                if [ "$pm" = dnf ]; then
+                    sudo dnf install -y --skip-unavailable "${missing[@]}" || sudo dnf install -y "${missing[@]}"
+                else
+                    sudo pacman -S --needed --noconfirm "${missing[@]}"
+                fi
+                ;;
+            *) say "Skipped. Some features won't work until these are installed." ;;
+        esac
+    fi
+
+    # Not in the main repos: point the way instead of guessing.
+    if ! command -v qs >/dev/null; then
+        if [ "$pm" = dnf ]; then
+            say "Quickshell is missing: sudo dnf copr enable avengemedia/quickshell && sudo dnf install quickshell"
+        else
+            say "Quickshell is missing: install 'quickshell' from the AUR"
+        fi
+    fi
+    if ! command -v matugen >/dev/null; then
+        say "matugen is missing (colours from your wallpaper): cargo install matugen, or 'matugen-bin' from the AUR"
+    fi
+}
+
+if [ "$INSTALL_DEPS" -eq 1 ]; then
+    install_deps
+fi
 
 # 1. Shell -> ~/.config/quickshell/material-desktop (symlink, so a
 #    git pull updates it)

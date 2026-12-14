@@ -4,6 +4,11 @@ import QtQuick
 import Quickshell
 
 ShellRoot {
+    // Services that must start with the shell, not when first opened:
+    // saved screen settings are applied at login, and update checks run
+    // in the background.
+    readonly property bool servicesStarted: DisplayService.available && UpdateService.manager !== null
+
     // One wallpaper and one taskbar per monitor.
     Variants {
         model: Quickshell.screens
@@ -51,6 +56,13 @@ ShellRoot {
                 screen: modelData
             }
         }
+    }
+
+    // Password prompt for admin actions (polkit agent). Loaded from its
+    // file so a Quickshell without polkit support still starts.
+    LazyLoader {
+        active: true
+        source: Qt.resolvedUrl("PolkitDialog.qml")
     }
 
     // The Settings app window exists only while it's open.

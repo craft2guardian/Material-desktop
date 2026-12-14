@@ -29,7 +29,8 @@ FloatingWindow {
         orange: ["#FFB68B", "#522300"],
         purple: ["#D0BCFF", "#381E72"],
         yellow: ["#E9C16C", "#3F2E00"],
-        grey: ["#C9C5D0", "#313033"]
+        grey: ["#C9C5D0", "#313033"],
+        cyan: ["#82D3E0", "#00363D"]
     })
 
     readonly property var sections: [
@@ -92,6 +93,21 @@ FloatingWindow {
             }
         ],
         [
+            {
+                id: "updates", title: "System updates", icon: "system_update", hue: "cyan",
+                subtitle: (() => {
+                    switch (UpdateService.state) {
+                    case "checking": return "Checking…";
+                    case "available": return UpdateService.count === 1 ? "1 update available" : `${UpdateService.count} updates available`;
+                    case "installing": return "Installing…";
+                    case "done": return UpdateService.restartNeeded ? "Restart to finish updating" : "Up to date";
+                    case "none": return "Up to date";
+                    case "failed": return "Couldn't update";
+                    default: return "OS and app updates";
+                    }
+                })(),
+                keys: "update upgrade dnf pacman flatpak packages software security patch"
+            },
             {
                 id: "about", title: "About & updates", icon: "info", hue: "grey",
                 subtitle: "System info, Material Desktop updates",
@@ -317,6 +333,7 @@ FloatingWindow {
                         case "wallpaper": return wallpaperPage;
                         case "desktop": return desktopPage;
                         case "about": return aboutPage;
+                        case "updates": return updatesPage;
                         default: return networkPage;
                         }
                     }
@@ -372,6 +389,11 @@ FloatingWindow {
     Component {
         id: desktopPage
         SettingsDesktopPage {}
+    }
+
+    Component {
+        id: updatesPage
+        SettingsUpdatesPage {}
     }
 
     Component {

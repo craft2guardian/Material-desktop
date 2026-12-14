@@ -53,8 +53,8 @@ A normal window built in Quickshell, with a page per area.
 - [ ] **System information**: live usage graphs
 - [ ] **Storage**: disks and partitions, usage by folder, clean caches and trash (UDisks2)
 - [ ] **App permissions**: camera, microphone, location, files and network per app, for Flatpak apps (portals / `flatpak override`)
-- [ ] Password prompts (polkit agent), needed for system updates
-- [ ] **System update**: check for, list and install OS updates with progress (PackageKit / dnf)
+- [x] Password prompts (polkit agent), with a wrong-password shake *(untested)*
+- [x] **System update**: check, list and install dnf/pacman and Flatpak updates with progress, restart prompt, background checks *(untested)*
 - [x] **Update Material Desktop**: version, check GitHub, what's new, update and restart *(untested)*
 - [x] Settings saved to `~/.config/material-desktop/settings.json`
 
@@ -78,6 +78,7 @@ A normal window built in Quickshell, with a page per area.
 - [ ] Desktop icons and right-click menu (optional)
 
 ## Later
+- [x] install.sh installs missing system packages (asks first)
 - [ ] Packages (Fedora COPR, Arch AUR)
 - [ ] Login screen theme (greetd)
 - [ ] Accessibility: full keyboard navigation, large text, high contrast

@@ -289,11 +289,16 @@ Item {
             }
 
             SettingsRow {
-                icon: "update"
+                icon: "system_update"
                 iconBg: Theme.m3surfaceContainerHighest
                 iconFg: Theme.m3onSurfaceVariant
-                title: "Operating system updates"
-                subtitle: "Coming soon. Installing updates needs a password prompt (a polkit agent), which Material Desktop doesn't have yet. For now, use: sudo dnf upgrade"
+                title: "Operating system and app updates"
+                subtitle: UpdateService.state === "available"
+                    ? (UpdateService.count === 1 ? "1 update available" : `${UpdateService.count} updates available`)
+                    : "Fedora / Arch packages and Flatpak apps"
+                clickable: true
+                chevron: true
+                onClicked: SettingsApp.page = "updates"
             }
         }
     }

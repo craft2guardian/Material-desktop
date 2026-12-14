@@ -21,6 +21,9 @@ Singleton {
     readonly property bool nightLight: s.nightLight
     readonly property int nightLightTemp: s.nightLightTemp
 
+    // Check for system updates in the background.
+    readonly property bool autoCheckUpdates: s.autoCheckUpdates
+
     // Commands for the launcher's power menu.
     readonly property var lockCommand: s.lockCommand
     readonly property var logoutCommand: s.logoutCommand
@@ -67,6 +70,7 @@ Singleton {
             property string taskbarStyle: "full"
             property bool nightLight: false
             property int nightLightTemp: 4000
+            property bool autoCheckUpdates: true
             property var pinnedApps: [
                 "org.gnome.Nautilus",
                 "thunar",

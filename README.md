@@ -36,9 +36,13 @@ and shared by the shell, window title bars and menus.
   scale, rotation, multi-screen position, with an automatic revert if a
   change goes wrong), Notifications, Wallpaper & style (pick from your Pictures
   folder), Desktop & taskbar (taskbar style, pinned apps), and About &
-  updates (system info, one-click Material Desktop updates). Open it from
+  updates (system info, one-click Material Desktop updates), and
+  System updates (dnf or pacman packages and Flatpak apps: check,
+  install with progress, restart prompt, background checks). Open it from
   the launcher, the gear in quick settings, or
   `qs -c material-desktop ipc call settings open`.
+- **Password prompt** (polkit agent): a Material "Authentication
+  required" dialog for admin actions like installing updates or `pkexec`.
 - **Animated popups**: the launcher and quick settings grow in from the
   taskbar with Material 3 easing; quick settings pages slide.
 - **Window theme for labwc**: Material 3 title bars with round
@@ -69,7 +73,8 @@ matugen: wallpaper → colours → shell + labwc theme  ← matugen/
 | matugen | Colours from your wallpaper |
 | Material Symbols Rounded font | Icons |
 | Roboto Flex font | Text (falls back to your default font) |
-| quickshell 0.2 or newer | Needed for the Bluetooth module |
+| quickshell 0.3 or newer | Bluetooth (0.2+) and the password prompt (0.3+) |
+| polkit | Admin password prompts (updates) |
 | NetworkManager (nmcli) | Wi-Fi |
 | PipeWire | Sound |
 | BlueZ | Bluetooth |
@@ -93,7 +98,10 @@ cd material-desktop
 ./install.sh
 ```
 
-The installer links the shell into `~/.config/quickshell/material-desktop`
+The installer first lists any missing system packages (polkit,
+wlr-randr, brightnessctl, gammastep, …) and installs them with `sudo`
+if you agree (`--yes` to skip the question, `--no-deps` to skip the
+step). Then it links the shell into `~/.config/quickshell/material-desktop`
 and copies the theme and templates. It won't overwrite an existing
 labwc or matugen config; it tells you what to merge instead.
 
@@ -150,6 +158,9 @@ shell/            Quickshell (QML) shell
   *Page.qml       quick settings detail pages
   NotificationService.qml  notification server, history, Do not disturb
   DisplayService.qml  screens (wlr-randr), brightness, Night light
+  UpdateService.qml   system and Flatpak updates
+  PolkitDialog.qml    password prompt (polkit agent)
+  Expander.qml        smooth open/close for lists
   NotificationPopups.qml, NotificationCenter.qml, NotificationCard.qml
   Wallpaper.qml   wallpaper layer
   WallpaperService.qml  current wallpaper + IPC to change it
@@ -178,6 +189,9 @@ The default wallpaper is original artwork made by
 
 ## Known limitations
 
+- **Only one polkit agent can run.** If another one (e.g. polkit-gnome
+  or lxqt-policykit) starts in your session, remove it from your
+  autostart so Material Desktop's password prompt is used.
 - **Only one notification server can run.** If mako, dunst or another
   notification daemon starts in your session, stop it, or Material
   Desktop's notifications won't appear.
