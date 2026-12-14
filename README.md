@@ -217,9 +217,11 @@ The default wallpaper is original artwork made by
 - **Only one polkit agent can run.** If another one (e.g. polkit-gnome
   or lxqt-policykit) starts in your session, remove it from your
   autostart so Material Desktop's password prompt is used.
-- **Only one notification server can run.** If mako, dunst or another
-  notification daemon starts in your session, stop it, or Material
-  Desktop's notifications won't appear.
+- **Only one notification server can run.** The installer stops other
+  notification daemons (mako, dunst, swaync, …) and turns off their
+  automatic start with a file in `~/.local/share/dbus-1/services/`;
+  delete that file to undo. If one is started another way (e.g. from
+  your autostart), remove it from there.
 - **Bluetooth devices that need a PIN or passkey** (some keyboards and
   phones) can't be paired from the shell yet, because Quickshell doesn't
   support authenticated pairing. Pair them once with `bluetoothctl` or

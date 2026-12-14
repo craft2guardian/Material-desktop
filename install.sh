@@ -166,6 +166,36 @@ else
     say "Installed $CONFIG/labwc/autostart"
 fi
 
+# 4b. Other notification daemons (mako, dunst, swaync, …)
+#     Only one program can receive notifications. Others are usually
+#     started on demand by D-Bus, so stopping them isn't enough: add a
+#     user-level override that turns that off, then stop them. Nothing is
+#     uninstalled; delete the override file to undo.
+DBUS_USER="$DATA/dbus-1/services"
+for svc in /usr/share/dbus-1/services/*.service; do
+    [ -e "$svc" ] || continue
+    grep -q '^Name=org.freedesktop.Notifications' "$svc" || continue
+    exe="$(sed -n 's/^Exec=//p' "$svc" | head -n1)"
+    name="$(basename "${exe%% *}")"
+    case "$name" in quickshell|qs) continue ;; esac
+    override="$DBUS_USER/$(basename "$svc")"
+    if [ ! -e "$override" ]; then
+        mkdir -p "$DBUS_USER"
+        cat > "$override" <<DBUS
+# Added by Material Desktop: stops D-Bus starting $name, because Material
+# Desktop shows notifications itself. Delete this file to undo.
+[D-BUS Service]
+Name=org.freedesktop.Notifications
+Exec=/bin/false
+DBUS
+        say "Turned off automatic start of $name (Material Desktop handles notifications)"
+    fi
+    if pkill -x "$name" 2>/dev/null; then
+        say "Stopped $name"
+    fi
+    systemctl --user disable --now "$name.service" >/dev/null 2>&1 || true
+done
+
 # 5. matugen config (only if missing)
 mkdir -p "$CONFIG/matugen"
 if [ -e "$CONFIG/matugen/config.toml" ]; then
