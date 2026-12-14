@@ -16,6 +16,8 @@ Item {
         id: row
 
         required property var device
+        property string expandedAddress: ""
+        signal setExpanded(string address)
         property bool wantsConnect: false
 
         readonly property bool connected: device.connected
@@ -23,7 +25,7 @@ Item {
             || device.state === BluetoothDeviceState.Connecting
             || device.state === BluetoothDeviceState.Disconnecting
         readonly property bool isPaired: device.paired || device.bonded
-        readonly property bool open: page.expanded === device.address
+        readonly property bool open: expandedAddress === device.address
         readonly property color fg: connected ? Theme.m3onSecondaryContainer : Theme.m3onSurface
 
         Layout.fillWidth: true
@@ -110,7 +112,7 @@ Item {
                     onClicked: {
                         if (row.isPaired) {
                             // Paired: show Connect / Disconnect and Forget.
-                            page.expanded = row.open ? "" : row.device.address;
+                            row.setExpanded(row.open ? "" : row.device.address);
                         } else {
                             // New device: pair, then connect.
                             row.wantsConnect = true;
@@ -134,7 +136,7 @@ Item {
                     text: "Forget"
                     kind: "text"
                     onClicked: {
-                        page.expanded = "";
+                        row.setExpanded("");
                         row.device.forget();
                     }
                 }
@@ -143,7 +145,7 @@ Item {
                     text: "Disconnect"
                     kind: "tonal"
                     onClicked: {
-                        page.expanded = "";
+                        row.setExpanded("");
                         row.device.disconnect();
                     }
                 }
@@ -151,7 +153,7 @@ Item {
                     visible: !row.connected
                     text: "Connect"
                     onClicked: {
-                        page.expanded = "";
+                        row.setExpanded("");
                         row.device.connect();
                     }
                 }
@@ -217,6 +219,8 @@ Item {
                     delegate: DeviceRow {
                         required property var modelData
                         device: modelData
+                        expandedAddress: page.expanded
+                        onSetExpanded: address => page.expanded = address
                     }
                 }
 
@@ -230,6 +234,8 @@ Item {
                     delegate: DeviceRow {
                         required property var modelData
                         device: modelData
+                        expandedAddress: page.expanded
+                        onSetExpanded: address => page.expanded = address
                     }
                 }
 
