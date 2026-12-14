@@ -4,14 +4,22 @@ import QtQuick
 import Quickshell
 
 ShellRoot {
-    // One taskbar per monitor.
+    // One wallpaper and one taskbar per monitor.
     Variants {
         model: Quickshell.screens
 
         delegate: Component {
-            Taskbar {
+            Scope {
+                id: perScreen
                 required property var modelData
-                screen: modelData
+
+                Wallpaper {
+                    screen: perScreen.modelData
+                }
+
+                Taskbar {
+                    screen: perScreen.modelData
+                }
             }
         }
     }

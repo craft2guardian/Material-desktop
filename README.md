@@ -20,8 +20,10 @@ and shared by the shell, window title bars and menus.
   a user / power menu.
 - **Window theme for labwc**: Material 3 title bars with round
   minimise / maximise / close buttons, plus menus and window switcher.
-- **Dynamic colour**: run `matugen image <wallpaper>` and the shell and
-  window theme recolour themselves.
+- **Wallpaper**: drawn by the shell, with a cross-fade when it changes.
+  Ships with an original default wallpaper.
+- **Dynamic colour**: changing the wallpaper makes a new Material 3
+  colour scheme for the shell and window theme.
 
 ## How it fits together
 
@@ -45,7 +47,6 @@ matugen: wallpaper → colours → shell + labwc theme  ← matugen/
 | Material Symbols Rounded font | Icons |
 | Roboto Flex font | Text (falls back to your default font) |
 | python3 | Generates the title-bar buttons |
-| swaybg | Wallpaper (optional) |
 | swaylock | Lock screen (optional; set in `shell/Config.qml`) |
 
 On Arch, labwc is in the official repos; quickshell, matugen and the
@@ -63,10 +64,14 @@ The installer links the shell into `~/.config/quickshell/material-desktop`
 and copies the theme and templates. It won't overwrite an existing
 labwc or matugen config; it tells you what to merge instead.
 
-Then log in to a **labwc** session and set your colours:
+Then log in to a **labwc** session. The installer makes your first
+colour scheme from the default wallpaper.
+
+To change the wallpaper (the colours follow):
 
 ```sh
-matugen image ~/Pictures/wallpaper.jpg
+qs -c material-desktop ipc call wallpaper set ~/Pictures/wallpaper.jpg
+qs -c material-desktop ipc call wallpaper reset   # back to the default
 ```
 
 To run the shell by hand (e.g. while developing): `qs -c material-desktop`
@@ -93,13 +98,16 @@ shell/            Quickshell (QML) shell
   shell.qml       entry point
   Taskbar.qml     taskbar
   Launcher.qml    launcher
+  Wallpaper.qml   wallpaper layer
+  WallpaperService.qml  current wallpaper + IPC to change it
+  assets/         default wallpaper
   Theme.qml       Material 3 colour roles, type, shape, motion
   Config.qml      user settings
 labwc/
   theme/          Material-desktop window theme (themerc + SVG buttons)
   config/         starter rc.xml and autostart
 matugen/          matugen config and colour templates
-scripts/          title-bar button generator
+scripts/          colours, title-bar buttons, default wallpaper
 docs/             roadmap
 ```
 
@@ -110,3 +118,6 @@ See [docs/ROADMAP.md](docs/ROADMAP.md).
 ## Licence
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).
+
+The default wallpaper is original artwork made by
+`scripts/make-default-wallpaper.py`, under the same licence.

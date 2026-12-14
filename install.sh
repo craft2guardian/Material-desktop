@@ -31,7 +31,7 @@ say "Window theme copied to $DATA/themes/Material-desktop"
 
 # 3. Scripts and matugen templates -> ~/.config/material-desktop
 mkdir -p "$CONFIG/material-desktop/scripts" "$CONFIG/material-desktop/matugen"
-cp "$REPO/scripts/gen-labwc-buttons.py" "$CONFIG/material-desktop/scripts/"
+cp "$REPO/scripts/gen-labwc-buttons.py" "$REPO/scripts/set-colours.sh" "$CONFIG/material-desktop/scripts/"
 cp "$REPO/matugen/templates/"* "$CONFIG/material-desktop/matugen/"
 say "Scripts and colour templates copied to $CONFIG/material-desktop"
 
@@ -55,6 +55,17 @@ else
     say "Installed $CONFIG/matugen/config.toml"
 fi
 
+# 6. First run: colours from the default wallpaper
+if [ ! -e "$CONFIG/material-desktop/colors.json" ]; then
+    if command -v matugen >/dev/null 2>&1; then
+        sh "$CONFIG/material-desktop/scripts/set-colours.sh" "$REPO/shell/assets/wallpaper.png" >/dev/null 2>&1 \
+            && say "Made colours from the default wallpaper" \
+            || say "matugen couldn't make colours; the built-in defaults will be used"
+    else
+        say "matugen not installed; using the built-in colours"
+    fi
+fi
+
 echo
 echo "Done. Log out and pick the labwc session, or run 'labwc' from a TTY."
-echo "Then make a colour scheme from your wallpaper:  matugen image /path/to/wallpaper.jpg"
+echo "Change wallpaper (and colours):  qs -c material-desktop ipc call wallpaper set /path/to/image.jpg"

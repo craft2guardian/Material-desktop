@@ -2,9 +2,7 @@
 # install.sh copies this to ~/.config/labwc/autostart only if you don't
 # already have one.
 
-# The shell: taskbar and launcher
+# The shell: wallpaper, taskbar and launcher.
+# Change the wallpaper with:
+#   qs -c material-desktop ipc call wallpaper set /path/to/image.jpg
 qs -c material-desktop >/dev/null 2>&1 &
-
-# Wallpaper. Change the path, then run:  matugen image <same path>
-# to make your colour scheme from it.
-# swaybg -i "$HOME/Pictures/wallpaper.jpg" -m fill >/dev/null 2>&1 &
