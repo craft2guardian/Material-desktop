@@ -15,12 +15,12 @@ import os
 from pathlib import Path
 
 DEFAULTS = {
-    "onSurface": "#E6E0E9",
-    "onSurfaceVariant": "#CAC4D0",
-    "outline": "#938F99",
-    "surfaceContainerHighest": "#36343B",
-    "error": "#F2B8B5",
-    "onError": "#601410",
+    "m3onSurface": "#E6E0E9",
+    "m3onSurfaceVariant": "#CAC4D0",
+    "m3outline": "#938F99",
+    "m3surfaceContainerHighest": "#36343B",
+    "m3error": "#F2B8B5",
+    "m3onError": "#601410",
 }
 
 SIZE = 24  # viewBox; labwc scales the image to the button size
@@ -65,18 +65,18 @@ def main() -> None:
     for name, glyph in GLYPHS.items():
         is_close = name == "close"
         variants = {
-            "active": svg(glyph, c["onSurface"], None),
-            "inactive": svg(glyph, c["outline"], None),
+            "active": svg(glyph, c["m3onSurface"], None),
+            "inactive": svg(glyph, c["m3outline"], None),
             # Hover: a filled circle behind the glyph (red for close).
             "hover-active": svg(
                 glyph,
-                c["onError"] if is_close else c["onSurface"],
-                c["error"] if is_close else c["surfaceContainerHighest"],
+                c["m3onError"] if is_close else c["m3onSurface"],
+                c["m3error"] if is_close else c["m3surfaceContainerHighest"],
             ),
             "hover-inactive": svg(
                 glyph,
-                c["onError"] if is_close else c["onSurfaceVariant"],
-                c["error"] if is_close else c["surfaceContainerHighest"],
+                c["m3onError"] if is_close else c["m3onSurfaceVariant"],
+                c["m3error"] if is_close else c["m3surfaceContainerHighest"],
             ),
         }
         for suffix, content in variants.items():

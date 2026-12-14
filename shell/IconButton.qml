@@ -6,13 +6,13 @@ Rectangle {
 
     property string icon: ""
     property bool tonal: false
-    property color iconColor: tonal ? Theme.onSecondaryContainer : Theme.onSurface
+    property color iconColor: tonal ? Theme.m3onSecondaryContainer : Theme.m3onSurface
     signal clicked
 
     implicitWidth: 44
     implicitHeight: 44
     radius: height / 2
-    color: tonal ? Theme.secondaryContainer : "transparent"
+    color: tonal ? Theme.m3secondaryContainer : "transparent"
 
     // State layer (hover / press), as in M3.
     Rectangle {

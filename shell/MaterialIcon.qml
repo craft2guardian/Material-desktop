@@ -11,6 +11,6 @@ Text {
     font.family: Theme.iconFont
     font.pixelSize: size
     font.variableAxes: ({ "FILL": filled ? 1 : 0, "opsz": size })
-    color: Theme.onSurface
+    color: Theme.m3onSurface
     renderType: Text.NativeRendering
 }

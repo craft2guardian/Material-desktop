@@ -17,7 +17,7 @@ Item {
         anchors.fill: parent
         anchors.margins: 2
         radius: Theme.radiusMedium
-        color: Theme.onSurface
+        color: Theme.m3onSurface
         opacity: mouse.pressed ? 0.12 : (mouse.containsMouse || tile.highlighted) ? 0.08 : 0
         Behavior on opacity { NumberAnimation { duration: Theme.durationShort } }
     }
@@ -38,7 +38,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
             text: tile.entry?.name ?? ""
-            color: Theme.onSurfaceVariant
+            color: Theme.m3onSurfaceVariant
             font.family: Theme.font
             font.pixelSize: Theme.labelMedium
         }

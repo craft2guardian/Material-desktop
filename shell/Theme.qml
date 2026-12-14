@@ -11,24 +11,24 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    readonly property color surface: c.surface
-    readonly property color surfaceContainerLow: c.surfaceContainerLow
-    readonly property color surfaceContainer: c.surfaceContainer
-    readonly property color surfaceContainerHigh: c.surfaceContainerHigh
-    readonly property color surfaceContainerHighest: c.surfaceContainerHighest
-    readonly property color onSurface: c.onSurface
-    readonly property color onSurfaceVariant: c.onSurfaceVariant
-    readonly property color outline: c.outline
-    readonly property color outlineVariant: c.outlineVariant
-    readonly property color primary: c.primary
-    readonly property color onPrimary: c.onPrimary
-    readonly property color primaryContainer: c.primaryContainer
-    readonly property color onPrimaryContainer: c.onPrimaryContainer
-    readonly property color secondaryContainer: c.secondaryContainer
-    readonly property color onSecondaryContainer: c.onSecondaryContainer
-    readonly property color tertiaryContainer: c.tertiaryContainer
-    readonly property color onTertiaryContainer: c.onTertiaryContainer
-    readonly property color error: c.error
+    readonly property color m3surface: c.m3surface
+    readonly property color m3surfaceContainerLow: c.m3surfaceContainerLow
+    readonly property color m3surfaceContainer: c.m3surfaceContainer
+    readonly property color m3surfaceContainerHigh: c.m3surfaceContainerHigh
+    readonly property color m3surfaceContainerHighest: c.m3surfaceContainerHighest
+    readonly property color m3onSurface: c.m3onSurface
+    readonly property color m3onSurfaceVariant: c.m3onSurfaceVariant
+    readonly property color m3outline: c.m3outline
+    readonly property color m3outlineVariant: c.m3outlineVariant
+    readonly property color m3primary: c.m3primary
+    readonly property color m3onPrimary: c.m3onPrimary
+    readonly property color m3primaryContainer: c.m3primaryContainer
+    readonly property color m3onPrimaryContainer: c.m3onPrimaryContainer
+    readonly property color m3secondaryContainer: c.m3secondaryContainer
+    readonly property color m3onSecondaryContainer: c.m3onSecondaryContainer
+    readonly property color m3tertiaryContainer: c.m3tertiaryContainer
+    readonly property color m3onTertiaryContainer: c.m3onTertiaryContainer
+    readonly property color m3error: c.m3error
 
     // Typography (M3 type scale, roughly).
     readonly property string font: "Roboto Flex"
@@ -55,24 +55,24 @@ Singleton {
 
         JsonAdapter {
             id: c
-            property string surface: "#141218"
-            property string surfaceContainerLow: "#1D1B20"
-            property string surfaceContainer: "#211F26"
-            property string surfaceContainerHigh: "#2B2930"
-            property string surfaceContainerHighest: "#36343B"
-            property string onSurface: "#E6E0E9"
-            property string onSurfaceVariant: "#CAC4D0"
-            property string outline: "#938F99"
-            property string outlineVariant: "#49454F"
-            property string primary: "#D0BCFF"
-            property string onPrimary: "#381E72"
-            property string primaryContainer: "#4F378B"
-            property string onPrimaryContainer: "#EADDFF"
-            property string secondaryContainer: "#4A4458"
-            property string onSecondaryContainer: "#E8DEF8"
-            property string tertiaryContainer: "#633B48"
-            property string onTertiaryContainer: "#FFD8E4"
-            property string error: "#F2B8B5"
+            property string m3surface: "#141218"
+            property string m3surfaceContainerLow: "#1D1B20"
+            property string m3surfaceContainer: "#211F26"
+            property string m3surfaceContainerHigh: "#2B2930"
+            property string m3surfaceContainerHighest: "#36343B"
+            property string m3onSurface: "#E6E0E9"
+            property string m3onSurfaceVariant: "#CAC4D0"
+            property string m3outline: "#938F99"
+            property string m3outlineVariant: "#49454F"
+            property string m3primary: "#D0BCFF"
+            property string m3onPrimary: "#381E72"
+            property string m3primaryContainer: "#4F378B"
+            property string m3onPrimaryContainer: "#EADDFF"
+            property string m3secondaryContainer: "#4A4458"
+            property string m3onSecondaryContainer: "#E8DEF8"
+            property string m3tertiaryContainer: "#633B48"
+            property string m3onTertiaryContainer: "#FFD8E4"
+            property string m3error: "#F2B8B5"
         }
     }
 }

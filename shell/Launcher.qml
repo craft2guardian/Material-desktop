@@ -104,7 +104,7 @@ PanelWindow {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 12
         radius: Theme.radiusLarge
-        color: Theme.surfaceContainerHigh
+        color: Theme.m3surfaceContainerHigh
         clip: true
 
         // Swallow clicks so they don't reach the close area behind.
@@ -124,7 +124,7 @@ PanelWindow {
                 Layout.fillWidth: true
                 implicitHeight: 56
                 radius: 28
-                color: Theme.surfaceContainerHighest
+                color: Theme.m3surfaceContainerHighest
 
                 RowLayout {
                     anchors.fill: parent
@@ -132,14 +132,14 @@ PanelWindow {
                     anchors.rightMargin: 20
                     spacing: 12
 
-                    MaterialIcon { icon: "search"; size: 22; color: Theme.onSurfaceVariant }
+                    MaterialIcon { icon: "search"; size: 22; color: Theme.m3onSurfaceVariant }
 
                     TextInput {
                         id: search
                         Layout.fillWidth: true
-                        color: Theme.onSurface
-                        selectionColor: Theme.primaryContainer
-                        selectedTextColor: Theme.onPrimaryContainer
+                        color: Theme.m3onSurface
+                        selectionColor: Theme.m3primaryContainer
+                        selectedTextColor: Theme.m3onPrimaryContainer
                         font.family: Theme.font
                         font.pixelSize: Theme.bodyLarge
                         clip: true
@@ -160,7 +160,7 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: search.text === ""
                             text: "Search apps"
-                            color: Theme.onSurfaceVariant
+                            color: Theme.m3onSurfaceVariant
                             font: search.font
                         }
                     }
@@ -171,7 +171,7 @@ PanelWindow {
             Text {
                 visible: win.query === "" && win.pinned.length > 0
                 text: "Pinned"
-                color: Theme.onSurface
+                color: Theme.m3onSurface
                 font.family: Theme.font
                 font.pixelSize: Theme.titleMedium
                 font.weight: Font.Medium
@@ -195,7 +195,7 @@ PanelWindow {
 
             Text {
                 text: win.query === "" ? "All apps" : `Results (${win.results.length})`
-                color: Theme.onSurface
+                color: Theme.m3onSurface
                 font.family: Theme.font
                 font.pixelSize: Theme.titleMedium
                 font.weight: Font.Medium
@@ -235,7 +235,7 @@ PanelWindow {
                     anchors.centerIn: parent
                     visible: grid.count === 0
                     text: "No apps found"
-                    color: Theme.onSurfaceVariant
+                    color: Theme.m3onSurfaceVariant
                     font.family: Theme.font
                     font.pixelSize: Theme.bodyMedium
                 }
@@ -247,7 +247,7 @@ PanelWindow {
                 Layout.leftMargin: -28
                 Layout.rightMargin: -28
                 implicitHeight: 68
-                color: Theme.surfaceContainer
+                color: Theme.m3surfaceContainer
 
                 RowLayout {
                     anchors.fill: parent
@@ -263,11 +263,11 @@ PanelWindow {
                             implicitWidth: 40
                             implicitHeight: 40
                             radius: 20
-                            color: Theme.primary
+                            color: Theme.m3primary
                             Text {
                                 anchors.centerIn: parent
                                 text: (Quickshell.env("USER") ?? "?").charAt(0).toUpperCase()
-                                color: Theme.onPrimary
+                                color: Theme.m3onPrimary
                                 font.family: Theme.font
                                 font.pixelSize: 16
                                 font.weight: Font.DemiBold
@@ -275,7 +275,7 @@ PanelWindow {
                         }
                         Text {
                             text: Quickshell.env("USER") ?? ""
-                            color: Theme.onSurface
+                            color: Theme.m3onSurface
                             font.family: Theme.font
                             font.pixelSize: Theme.bodyMedium
                             font.weight: Font.Medium
@@ -298,15 +298,15 @@ PanelWindow {
                                 implicitHeight: 40
                                 implicitWidth: chipRow.implicitWidth + 32
                                 radius: 20
-                                color: Theme.secondaryContainer
+                                color: Theme.m3secondaryContainer
                                 RowLayout {
                                     id: chipRow
                                     anchors.centerIn: parent
                                     spacing: 8
-                                    MaterialIcon { icon: modelData.icon; size: 18; color: Theme.onSecondaryContainer }
+                                    MaterialIcon { icon: modelData.icon; size: 18; color: Theme.m3onSecondaryContainer }
                                     Text {
                                         text: modelData.label
-                                        color: Theme.onSecondaryContainer
+                                        color: Theme.m3onSecondaryContainer
                                         font.family: Theme.font
                                         font.pixelSize: Theme.bodyMedium
                                         font.weight: Font.Medium

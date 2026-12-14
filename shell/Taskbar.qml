@@ -56,7 +56,7 @@ PanelWindow {
         anchors.margins: bar.gap
         anchors.topMargin: 0
         radius: bar.floating ? 24 : 0
-        color: Theme.surfaceContainer
+        color: Theme.m3surfaceContainer
 
         // Centre group
         RowLayout {
@@ -68,7 +68,7 @@ PanelWindow {
                 implicitWidth: 48
                 implicitHeight: 44
                 radius: LauncherState.open ? 14 : 22
-                color: LauncherState.open ? Theme.primary : Theme.surfaceContainerHighest
+                color: LauncherState.open ? Theme.m3primary : Theme.m3surfaceContainerHighest
                 Behavior on radius { NumberAnimation { duration: Theme.durationMedium; easing.type: Easing.OutCubic } }
                 Behavior on color { ColorAnimation { duration: Theme.durationShort } }
 
@@ -77,7 +77,7 @@ PanelWindow {
                     icon: "apps"
                     size: 24
                     filled: true
-                    color: LauncherState.open ? Theme.onPrimary : Theme.primary
+                    color: LauncherState.open ? Theme.m3onPrimary : Theme.m3primary
                 }
                 MouseArea {
                     anchors.fill: parent
@@ -92,17 +92,17 @@ PanelWindow {
                 implicitWidth: 200
                 implicitHeight: 44
                 radius: 22
-                color: Theme.surfaceContainerHighest
+                color: Theme.m3surfaceContainerHighest
 
                 RowLayout {
                     anchors.fill: parent
                     anchors.leftMargin: 16
                     spacing: 10
-                    MaterialIcon { icon: "search"; color: Theme.onSurfaceVariant }
+                    MaterialIcon { icon: "search"; color: Theme.m3onSurfaceVariant }
                     Text {
                         Layout.fillWidth: true
                         text: "Search"
-                        color: Theme.onSurfaceVariant
+                        color: Theme.m3onSurfaceVariant
                         font.family: Theme.font
                         font.pixelSize: Theme.bodyMedium
                     }
@@ -146,7 +146,7 @@ PanelWindow {
                 implicitHeight: 44
                 implicitWidth: statusRow.implicitWidth + 32
                 radius: 22
-                color: Theme.surfaceContainerHighest
+                color: Theme.m3surfaceContainerHighest
                 RowLayout {
                     id: statusRow
                     anchors.centerIn: parent
@@ -164,7 +164,7 @@ PanelWindow {
                 Text {
                     Layout.alignment: Qt.AlignRight
                     text: Qt.formatDateTime(clock.date, "hh:mm")
-                    color: Theme.onSurface
+                    color: Theme.m3onSurface
                     font.family: Theme.font
                     font.pixelSize: Theme.bodyMedium
                     font.weight: Font.Medium
@@ -172,7 +172,7 @@ PanelWindow {
                 Text {
                     Layout.alignment: Qt.AlignRight
                     text: Qt.formatDateTime(clock.date, "dd/MM/yyyy")
-                    color: Theme.onSurfaceVariant
+                    color: Theme.m3onSurfaceVariant
                     font.family: Theme.font
                     font.pixelSize: Theme.labelMedium
                 }

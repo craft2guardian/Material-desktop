@@ -20,7 +20,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 14
-        color: Theme.onSurface
+        color: Theme.m3onSurface
         opacity: root.focusedWindow ? 0.10 : mouse.containsMouse ? 0.06 : 0
         Behavior on opacity { NumberAnimation { duration: Theme.durationShort } }
     }
@@ -39,7 +39,7 @@ Item {
         height: 4
         radius: 2
         width: root.focusedWindow ? 18 : root.running ? 6 : 0
-        color: root.focusedWindow ? Theme.primary : Theme.outline
+        color: root.focusedWindow ? Theme.m3primary : Theme.m3outline
         Behavior on width { NumberAnimation { duration: Theme.durationMedium; easing.type: Easing.OutCubic } }
     }
 
