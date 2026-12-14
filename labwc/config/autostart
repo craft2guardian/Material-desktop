@@ -2,6 +2,10 @@
 # install.sh copies this to ~/.config/labwc/autostart only if you don't
 # already have one.
 
+# Tell systemd and D-Bus services which Wayland session this is, so
+# desktop portals (file pickers, screen sharing, Flatpak) can start.
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP >/dev/null 2>&1
+
 # The shell: wallpaper, taskbar and launcher.
 # Change the wallpaper with:
 #   qs -c material-desktop ipc call wallpaper set /path/to/image.jpg
