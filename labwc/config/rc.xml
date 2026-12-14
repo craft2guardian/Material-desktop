@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!--
+  Material Desktop — starter labwc config.
+  install.sh copies this to ~/.config/labwc/rc.xml only if you don't
+  already have one. Reference: man 5 labwc-config
+-->
+<labwc_config>
+
+  <theme>
+    <name>Material-desktop</name>
+    <cornerRadius>12</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
+    <font place="ActiveWindow">
+      <name>Roboto Flex</name>
+      <size>11</size>
+      <weight>Medium</weight>
+    </font>
+    <font place="InactiveWindow">
+      <name>Roboto Flex</name>
+      <size>11</size>
+    </font>
+    <font place="MenuItem">
+      <name>Roboto Flex</name>
+      <size>11</size>
+    </font>
+    <font place="OnScreenDisplay">
+      <name>Roboto Flex</name>
+      <size>11</size>
+    </font>
+  </theme>
+
+  <keyboard>
+    <!-- Keep labwc's default bindings (Alt-Tab, etc.) -->
+    <default />
+
+    <!-- Tap Super to open the launcher, like Windows -->
+    <keybind key="Super_L" onRelease="yes">
+      <action name="Execute" command="qs -c material-desktop ipc call launcher toggle" />
+    </keybind>
+    <keybind key="W-space">
+      <action name="Execute" command="qs -c material-desktop ipc call launcher toggle" />
+    </keybind>
+
+    <!-- Windows-style window snapping -->
+    <keybind key="W-Left">
+      <action name="SnapToEdge" direction="left" />
+    </keybind>
+    <keybind key="W-Right">
+      <action name="SnapToEdge" direction="right" />
+    </keybind>
+    <keybind key="W-Up">
+      <action name="ToggleMaximize" />
+    </keybind>
+    <keybind key="W-Down">
+      <action name="Iconify" />
+    </keybind>
+  </keyboard>
+
+</labwc_config>

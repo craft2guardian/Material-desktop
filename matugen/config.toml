@@ -1,0 +1,21 @@
+# Material Desktop — matugen config.
+# install.sh copies this to ~/.config/matugen/config.toml only if you
+# don't already have one; otherwise merge the [templates.*] sections in.
+#
+# Make a colour scheme from your wallpaper:
+#   matugen image ~/Pictures/wallpaper.jpg
+
+[config]
+
+# Colours for the Quickshell shell (picked up live).
+[templates.material-desktop]
+input_path = '~/.config/material-desktop/matugen/colors.json'
+output_path = '~/.config/material-desktop/colors.json'
+post_hook = 'python3 ~/.config/material-desktop/scripts/gen-labwc-buttons.py && labwc --reconfigure'
+
+# Colours for labwc window title bars, menus and the window switcher.
+# Note: this replaces any ~/.config/labwc/themerc-override you have.
+[templates.labwc]
+input_path = '~/.config/material-desktop/matugen/themerc-override'
+output_path = '~/.config/labwc/themerc-override'
+post_hook = 'labwc --reconfigure'

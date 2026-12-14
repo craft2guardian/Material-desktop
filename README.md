@@ -1,0 +1,112 @@
+# Material Desktop
+
+A Linux desktop environment with a Material 3 (Material You) design,
+for Wayland.
+
+It pairs a stacking compositor, [labwc](https://labwc.github.io), with a
+shell written in [Quickshell](https://quickshell.org) (QML). Colours are
+made from your wallpaper with [matugen](https://github.com/InioX/matugen)
+and shared by the shell, window title bars and menus.
+
+> **Status: pre-alpha.** The first version has a taskbar and launcher
+> only, and hasn't been tested on real hardware yet. Expect rough edges.
+
+## What's in it
+
+- **Taskbar** (Windows 11-style): centred start button, search, pinned
+  and running apps with Material 3 activity pills, status chip, clock.
+  Full-width or floating.
+- **Launcher**: search, pinned apps, all apps, keyboard navigation, and
+  a user / power menu.
+- **Window theme for labwc**: Material 3 title bars with round
+  minimise / maximise / close buttons, plus menus and window switcher.
+- **Dynamic colour**: run `matugen image <wallpaper>` and the shell and
+  window theme recolour themselves.
+
+## How it fits together
+
+```
+Quickshell shell  (taskbar, launcher, panels)  ← shell/
+        │  Wayland layer-shell + foreign-toplevel protocols
+labwc compositor  (windows, title bars, input)  ← labwc/
+        │
+Wayland → GPU
+
+matugen: wallpaper → colours → shell + labwc theme  ← matugen/
+```
+
+## Dependencies
+
+| Package | Why |
+|---|---|
+| labwc | Wayland compositor |
+| quickshell | Runs the shell |
+| matugen | Colours from your wallpaper |
+| Material Symbols Rounded font | Icons |
+| Roboto Flex font | Text (falls back to your default font) |
+| python3 | Generates the title-bar buttons |
+| swaybg | Wallpaper (optional) |
+| swaylock | Lock screen (optional; set in `shell/Config.qml`) |
+
+On Arch, labwc is in the official repos; quickshell, matugen and the
+Material Symbols font are in the AUR.
+
+## Install
+
+```sh
+git clone https://github.com/craft2guardian/material-desktop
+cd material-desktop
+./install.sh
+```
+
+The installer links the shell into `~/.config/quickshell/material-desktop`
+and copies the theme and templates. It won't overwrite an existing
+labwc or matugen config; it tells you what to merge instead.
+
+Then log in to a **labwc** session and set your colours:
+
+```sh
+matugen image ~/Pictures/wallpaper.jpg
+```
+
+To run the shell by hand (e.g. while developing): `qs -c material-desktop`
+
+## Keys
+
+| Key | Action |
+|---|---|
+| Super (tap) or Super+Space | Open / close the launcher |
+| Super+Left / Right | Snap window to half the screen |
+| Super+Up | Maximise / restore |
+| Super+Down | Minimise |
+| Alt+Tab | Switch windows (labwc default) |
+
+## Configure
+
+For now, settings live in `shell/Config.qml`: taskbar style, pinned apps
+(by desktop-file ID) and the lock / power commands.
+
+## Layout
+
+```
+shell/            Quickshell (QML) shell
+  shell.qml       entry point
+  Taskbar.qml     taskbar
+  Launcher.qml    launcher
+  Theme.qml       Material 3 colour roles, type, shape, motion
+  Config.qml      user settings
+labwc/
+  theme/          Material-desktop window theme (themerc + SVG buttons)
+  config/         starter rc.xml and autostart
+matugen/          matugen config and colour templates
+scripts/          title-bar button generator
+docs/             roadmap
+```
+
+## Roadmap
+
+See [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Licence
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).

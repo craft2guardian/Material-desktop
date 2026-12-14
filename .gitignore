@@ -1,0 +1,16 @@
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Qt / QML tooling
+.qmlls.ini
+*.qmlc
+*.jsc
+
+# Python
+__pycache__/
+
+# OS
+.DS_Store

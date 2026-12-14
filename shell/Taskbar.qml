@@ -1,0 +1,185 @@
+// Windows 11-style taskbar: centred start button, search and apps;
+// status chip, clock and notifications on the right.
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Wayland
+
+PanelWindow {
+    id: bar
+
+    readonly property bool floating: Config.taskbarStyle === "floating"
+    readonly property int gap: floating ? 12 : 0
+
+    anchors {
+        left: true
+        right: true
+        bottom: true
+    }
+    implicitHeight: 60 + gap
+    color: "transparent"
+    WlrLayershell.namespace: "material-desktop-taskbar"
+
+    // --- Data -----------------------------------------------------------
+
+    readonly property var allWindows: ToplevelManager.toplevels.values
+
+    function windowsFor(id) {
+        return allWindows.filter(w => w.appId === id);
+    }
+
+    // Pinned apps that are installed.
+    readonly property var pinnedEntries: Config.pinnedApps
+        .map(id => DesktopEntries.byId(id))
+        .filter(e => e !== null)
+
+    // Running apps that aren't pinned (one button per app).
+    readonly property var unpinnedAppIds: {
+        const pinned = pinnedEntries.map(e => e.id);
+        const ids = [];
+        for (const w of allWindows) {
+            if (w.appId && !pinned.includes(w.appId) && !ids.includes(w.appId))
+                ids.push(w.appId);
+        }
+        return ids;
+    }
+
+    SystemClock {
+        id: clock
+        precision: SystemClock.Minutes
+    }
+
+    // --- Layout -----------------------------------------------------------
+
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: bar.gap
+        anchors.topMargin: 0
+        radius: bar.floating ? 24 : 0
+        color: Theme.surfaceContainer
+
+        // Centre group
+        RowLayout {
+            anchors.centerIn: parent
+            spacing: 6
+
+            // Start button: tonal when the launcher is open.
+            Rectangle {
+                implicitWidth: 48
+                implicitHeight: 44
+                radius: LauncherState.open ? 14 : 22
+                color: LauncherState.open ? Theme.primary : Theme.surfaceContainerHighest
+                Behavior on radius { NumberAnimation { duration: Theme.durationMedium; easing.type: Easing.OutCubic } }
+                Behavior on color { ColorAnimation { duration: Theme.durationShort } }
+
+                MaterialIcon {
+                    anchors.centerIn: parent
+                    icon: "apps"
+                    size: 24
+                    filled: true
+                    color: LauncherState.open ? Theme.onPrimary : Theme.primary
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: LauncherState.toggle()
+                }
+            }
+
+            // Search pill (opens the launcher).
+            Rectangle {
+                Layout.rightMargin: 6
+                implicitWidth: 200
+                implicitHeight: 44
+                radius: 22
+                color: Theme.surfaceContainerHighest
+
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 16
+                    spacing: 10
+                    MaterialIcon { icon: "search"; color: Theme.onSurfaceVariant }
+                    Text {
+                        Layout.fillWidth: true
+                        text: "Search"
+                        color: Theme.onSurfaceVariant
+                        font.family: Theme.font
+                        font.pixelSize: Theme.bodyMedium
+                    }
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: LauncherState.open = true
+                }
+            }
+
+            Repeater {
+                model: bar.pinnedEntries
+                delegate: TaskButton {
+                    required property var modelData
+                    entry: modelData
+                    windows: bar.windowsFor(modelData.id)
+                }
+            }
+
+            Repeater {
+                model: bar.unpinnedAppIds
+                delegate: TaskButton {
+                    required property string modelData
+                    entry: DesktopEntries.byId(modelData)
+                    windows: bar.windowsFor(modelData)
+                }
+            }
+        }
+
+        // Right group
+        RowLayout {
+            anchors.right: parent.right
+            anchors.rightMargin: 16
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 8
+
+            // Status chip. TODO: real network / volume / battery state
+            // (Quickshell.Services.Pipewire, .UPower, NetworkManager).
+            Rectangle {
+                implicitHeight: 44
+                implicitWidth: statusRow.implicitWidth + 32
+                radius: 22
+                color: Theme.surfaceContainerHighest
+                RowLayout {
+                    id: statusRow
+                    anchors.centerIn: parent
+                    spacing: 12
+                    MaterialIcon { icon: "wifi"; size: 18 }
+                    MaterialIcon { icon: "volume_up"; size: 18 }
+                    MaterialIcon { icon: "battery_full"; size: 18 }
+                }
+            }
+
+            ColumnLayout {
+                Layout.leftMargin: 4
+                Layout.rightMargin: 4
+                spacing: 0
+                Text {
+                    Layout.alignment: Qt.AlignRight
+                    text: Qt.formatDateTime(clock.date, "hh:mm")
+                    color: Theme.onSurface
+                    font.family: Theme.font
+                    font.pixelSize: Theme.bodyMedium
+                    font.weight: Font.Medium
+                }
+                Text {
+                    Layout.alignment: Qt.AlignRight
+                    text: Qt.formatDateTime(clock.date, "dd/MM/yyyy")
+                    color: Theme.onSurfaceVariant
+                    font.family: Theme.font
+                    font.pixelSize: Theme.labelMedium
+                }
+            }
+
+            // TODO: notification centre.
+            IconButton { icon: "notifications" }
+        }
+    }
+}
