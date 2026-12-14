@@ -17,6 +17,10 @@ Singleton {
     // ".desktop"). IDs that aren't installed are skipped.
     readonly property var pinnedApps: s.pinnedApps
 
+    // Night light (gammastep): on/off and colour temperature in kelvin.
+    readonly property bool nightLight: s.nightLight
+    readonly property int nightLightTemp: s.nightLightTemp
+
     // Commands for the launcher's power menu.
     readonly property var lockCommand: s.lockCommand
     readonly property var logoutCommand: s.logoutCommand
@@ -61,6 +65,8 @@ Singleton {
             id: s
 
             property string taskbarStyle: "full"
+            property bool nightLight: false
+            property int nightLightTemp: 4000
             property var pinnedApps: [
                 "org.gnome.Nautilus",
                 "thunar",

@@ -42,6 +42,17 @@ ShellRoot {
         screen: Quickshell.screens[0]
     }
 
+    // "Keep these display settings?" on every screen.
+    Variants {
+        model: Quickshell.screens
+        delegate: Component {
+            DisplayConfirm {
+                required property var modelData
+                screen: modelData
+            }
+        }
+    }
+
     // The Settings app window exists only while it's open.
     LazyLoader {
         active: SettingsApp.open

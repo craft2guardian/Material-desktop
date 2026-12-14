@@ -43,6 +43,7 @@ Popout {
         if (shown) {
             page = "main";
             Network.refresh();
+            DisplayService.readBrightness();
         } else {
             BluetoothService.setScanning(false);
         }
@@ -111,6 +112,17 @@ Popout {
                     active: NotificationService.dnd
                     onToggled: NotificationService.setDnd(!NotificationService.dnd)
                 }
+
+                QsTile {
+                    width: qs.tileWidth
+                    icon: "nightlight"
+                    title: "Night light"
+                    subtitle: !DisplayService.nightLightAvailable ? "Needs gammastep"
+                        : DisplayService.nightLight ? `On · ${DisplayService.nightLightTemp} K` : "Off"
+                    active: DisplayService.nightLight
+                    available: DisplayService.nightLightAvailable
+                    onToggled: DisplayService.setNightLight(!DisplayService.nightLight)
+                }
             }
 
             // Volume
@@ -128,6 +140,24 @@ Popout {
                 IconButton {
                     icon: "chevron_right"
                     onClicked: qs.openPage("sound")
+                }
+            }
+
+            // Brightness (laptops)
+            RowLayout {
+                visible: DisplayService.hasBacklight
+                Layout.fillWidth: true
+                spacing: 4
+
+                M3Slider {
+                    Layout.fillWidth: true
+                    icon: "brightness_6"
+                    value: DisplayService.brightness
+                    onMoved: v => DisplayService.setBrightness(v)
+                }
+                IconButton {
+                    icon: "chevron_right"
+                    onClicked: SettingsApp.show("display")
                 }
             }
 

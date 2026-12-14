@@ -32,7 +32,9 @@ and shared by the shell, window title bars and menus.
   Do not disturb, and a month calendar.
 - **Settings app**, in the style of Android desktop settings: search,
   grouped categories, and pages for Network, Bluetooth, Sound, Battery &
-  power, Notifications, Wallpaper & style (pick from your Pictures
+  power, Display (brightness, Night light, resolution, refresh rate,
+  scale, rotation, multi-screen position, with an automatic revert if a
+  change goes wrong), Notifications, Wallpaper & style (pick from your Pictures
   folder), Desktop & taskbar (taskbar style, pinned apps), and About &
   updates (system info, one-click Material Desktop updates). Open it from
   the launcher, the gear in quick settings, or
@@ -72,9 +74,14 @@ matugen: wallpaper → colours → shell + labwc theme  ← matugen/
 | PipeWire | Sound |
 | BlueZ | Bluetooth |
 | UPower, power-profiles-daemon (or tuned-ppd) | Battery and power mode |
+| wlr-randr | Screen resolution, scale, rotation, position |
+| brightnessctl | Laptop screen brightness |
+| gammastep | Night light |
 | python3 | Generates the title-bar buttons |
 | swaylock | Lock screen (optional; set in `shell/Config.qml`) |
 
+On Fedora: `sudo dnf install labwc wlr-randr brightnessctl gammastep`
+(Quickshell from the `avengemedia/quickshell` COPR).
 On Arch, labwc is in the official repos; quickshell, matugen and the
 Material Symbols font are in the AUR.
 
@@ -108,6 +115,7 @@ To run the shell by hand (e.g. while developing): `qs -c material-desktop`
 |---|---|
 | Super (tap) or Super+Space | Open / close the launcher |
 | Esc | Close a popup |
+| Brightness / volume keys | Change brightness / volume (starter config) |
 | Super+Left / Right | Snap window to half the screen |
 | Super+Up | Maximise / restore |
 | Super+Down | Minimise |
@@ -141,6 +149,7 @@ shell/            Quickshell (QML) shell
                   sound, Bluetooth and battery state and actions
   *Page.qml       quick settings detail pages
   NotificationService.qml  notification server, history, Do not disturb
+  DisplayService.qml  screens (wlr-randr), brightness, Night light
   NotificationPopups.qml, NotificationCenter.qml, NotificationCard.qml
   Wallpaper.qml   wallpaper layer
   WallpaperService.qml  current wallpaper + IPC to change it

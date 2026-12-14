@@ -19,13 +19,14 @@ it's planned as one app rather than separate tools.
 - [x] Wi-Fi: on/off, scan, connect with password, disconnect, forget; live taskbar icon *(untested)*
 - [ ] Your Canva design applied to the panel
 - [x] Sound: volume slider, mute, output and input device picker (PipeWire) *(untested)*
-- [ ] Brightness slider (brightnessctl / backlight)
+- [x] Brightness slider (brightnessctl), brightness keys *(untested)*
 - [ ] On-screen volume and brightness indicators, plus media keys
 - [x] Battery: taskbar icon and percentage, charging state, time left, health, power modes (UPower) *(untested)*
 - [x] Bluetooth: on/off, scan, pair, connect, disconnect, forget, device battery (BlueZ) *(untested)*
 - [ ] Bluetooth: pairing devices that need a PIN (needs a BlueZ agent)
 - [x] Do not disturb tile *(untested)*
-- [ ] Night light tile
+- [x] Night light tile and warmth (gammastep) *(untested)*
+- [ ] Night light schedule (sunset to sunrise)
 - [ ] Edit tiles (reorder, add, remove) and the settings button
 - [ ] System tray for background apps (StatusNotifierItem)
 
@@ -46,7 +47,8 @@ A normal window built in Quickshell, with a page per area.
 - [x] **Desktop layout**: taskbar style, pinned apps (add, reorder, remove) *(untested)*
 - [ ] **Desktop layout**: taskbar position, launcher options
 - [x] **Network, Bluetooth, Sound, Power** pages
-- [ ] **Display** page (resolution, scale, night light)
+- [x] **Display** page: brightness, Night light, resolution, refresh rate, scale, rotation, position, keep-or-revert *(untested)*
+- [ ] **Display**: drag screens to arrange them, mirroring
 - [x] **System information**: device, OS, kernel, CPU, memory, GPU, disk, uptime *(untested)*
 - [ ] **System information**: live usage graphs
 - [ ] **Storage**: disks and partitions, usage by folder, clean caches and trash (UDisks2)
@@ -64,7 +66,8 @@ A normal window built in Quickshell, with a page per area.
 - [ ] Taskbar: window previews on hover, grouped windows, right-click menu (close, pin)
 - [ ] Overview: all windows and virtual desktops at once
 - [ ] Virtual desktops: switcher on the taskbar, move windows between desktops, shortcuts
-- [ ] Multi-monitor: popups on the active screen, per-monitor taskbars and wallpapers
+- [x] Multi-monitor: per-monitor settings remembered and reapplied on hotplug *(untested)*
+- [ ] Multi-monitor: popups on the active screen
 
 ## 6. Desktop
 - [ ] Global search: apps, files, settings, calculator and commands, from the launcher

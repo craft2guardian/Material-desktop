@@ -28,7 +28,8 @@ FloatingWindow {
         red: ["#FFB4AB", "#690005"],
         orange: ["#FFB68B", "#522300"],
         purple: ["#D0BCFF", "#381E72"],
-        yellow: ["#E9C16C", "#3F2E00"]
+        yellow: ["#E9C16C", "#3F2E00"],
+        grey: ["#C9C5D0", "#313033"]
     })
 
     readonly property var sections: [
@@ -45,6 +46,18 @@ FloatingWindow {
             }
         ],
         [
+            {
+                id: "display", title: "Display", icon: "desktop_windows", hue: "yellow",
+                subtitle: (() => {
+                    const o = DisplayService.enabledOutputs;
+                    const n = DisplayService.nightLight ? " · Night light on" : "";
+                    if (o.length > 1)
+                        return `${o.length} screens${n}`;
+                    const m = o.length === 1 ? DisplayService.currentMode(o[0]) : null;
+                    return m ? `${m.w} × ${m.h} · ${Math.round(o[0].scale * 100)}%${n}` : (DisplayService.nightLight ? "Night light on" : "Brightness, Night light, resolution");
+                })(),
+                keys: "screen monitor resolution refresh rate scale scaling rotation brightness night light blue warm hz"
+            },
             {
                 id: "sound", title: "Sound", icon: "volume_up", hue: "teal",
                 subtitle: AudioService.sink
@@ -80,7 +93,7 @@ FloatingWindow {
         ],
         [
             {
-                id: "about", title: "About & updates", icon: "info", hue: "yellow",
+                id: "about", title: "About & updates", icon: "info", hue: "grey",
                 subtitle: "System info, Material Desktop updates",
                 keys: "version update upgrade system information cpu memory ram disk storage kernel"
             }
@@ -297,6 +310,7 @@ FloatingWindow {
                     sourceComponent: {
                         switch (SettingsApp.page) {
                         case "bluetooth": return bluetoothPage;
+                        case "display": return displayPage;
                         case "sound": return soundPage;
                         case "power": return powerPage;
                         case "notifications": return notificationsPage;
@@ -328,6 +342,11 @@ FloatingWindow {
             Component.onCompleted: BluetoothService.setScanning(true)
             Component.onDestruction: BluetoothService.setScanning(false)
         }
+    }
+
+    Component {
+        id: displayPage
+        SettingsDisplayPage {}
     }
 
     Component {
