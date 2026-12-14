@@ -43,7 +43,7 @@ PanelWindow {
         cache: false
         sourceSize: Qt.size(win.width, win.height)
         opacity: win.showA ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+        Behavior on opacity { NumberAnimation { duration: Theme.ms(600); easing.type: Easing.InOutQuad } }
         onStatusChanged: if (status === Image.Ready && !win.showA && source !== "") win.showA = true
     }
 
@@ -55,7 +55,7 @@ PanelWindow {
         cache: false
         sourceSize: Qt.size(win.width, win.height)
         opacity: win.showA ? 0 : 1
-        Behavior on opacity { NumberAnimation { duration: 600; easing.type: Easing.InOutQuad } }
+        Behavior on opacity { NumberAnimation { duration: Theme.ms(600); easing.type: Easing.InOutQuad } }
         onStatusChanged: if (status === Image.Ready && win.showA && source !== "") win.showA = false
     }
 }

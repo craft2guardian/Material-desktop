@@ -40,7 +40,7 @@ Item {
                     text: `${Math.round(BatteryService.percent)}%`
                     color: Theme.m3onSurface
                     font.family: Theme.font
-                    font.pixelSize: 36
+                    font.pixelSize: Theme.px(36)
                     font.weight: Font.Medium
                 }
                 Text {

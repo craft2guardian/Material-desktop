@@ -24,7 +24,7 @@ PanelWindow {
     property real progress: shown ? 1 : 0
     Behavior on progress {
         NumberAnimation {
-            duration: win.shown ? 400 : 180
+            duration: Theme.ms(win.shown ? 400 : 180)
             easing.type: win.shown ? Easing.OutQuint : Easing.InCubic
         }
     }
@@ -71,7 +71,7 @@ PanelWindow {
         transform: Translate { y: 16 * (1 - win.progress) }
 
         Behavior on height {
-            NumberAnimation { duration: 350; easing.type: Easing.OutQuint }
+            NumberAnimation { duration: Theme.ms(350); easing.type: Easing.OutQuint }
         }
 
         Keys.onEscapePressed: Popouts.close()

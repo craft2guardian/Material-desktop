@@ -12,10 +12,10 @@ Item {
 
     opacity: active ? 1 : 0
     visible: opacity > 0
-    Behavior on opacity { NumberAnimation { duration: 200 } }
+    Behavior on opacity { NumberAnimation { duration: Theme.ms(200) } }
 
     transform: Translate {
         x: page.active ? 0 : (page.name === "main" ? -40 : 40)
-        Behavior on x { NumberAnimation { duration: 300; easing.type: Easing.OutQuint } }
+        Behavior on x { NumberAnimation { duration: Theme.ms(300); easing.type: Easing.OutQuint } }
     }
 }

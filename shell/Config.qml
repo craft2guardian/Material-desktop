@@ -21,6 +21,12 @@ Singleton {
     readonly property bool nightLight: s.nightLight
     readonly property int nightLightTemp: s.nightLightTemp
 
+    // Accessibility: shell text size (1.0 = 100%) and fewer animations.
+    readonly property real textScale: s.textScale
+    readonly property bool reduceMotion: s.reduceMotion
+    // How long pop-up notifications stay up, in seconds.
+    readonly property int notificationSeconds: s.notificationSeconds
+
     // Check for system updates in the background.
     readonly property bool autoCheckUpdates: s.autoCheckUpdates
 
@@ -71,6 +77,9 @@ Singleton {
             property bool nightLight: false
             property int nightLightTemp: 4000
             property bool autoCheckUpdates: true
+            property real textScale: 1.0
+            property bool reduceMotion: false
+            property int notificationSeconds: 6
             property var pinnedApps: [
                 "org.gnome.Nautilus",
                 "thunar",

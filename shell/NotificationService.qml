@@ -128,12 +128,14 @@ Singleton {
     function popupTimeout(n) {
         if (n.urgency === NotificationUrgency.Critical)
             return 0; // until dismissed
+        // Never shorter than the time chosen in Settings > Accessibility.
+        const minimum = Config.notificationSeconds * 1000;
         let t = n.expireTimeout;
         if (!(t > 0))
-            return 6000;
+            return minimum;
         if (t < 100)
             t *= 1000; // seconds -> ms
-        return Math.max(3000, Math.min(30000, t));
+        return Math.max(minimum, Math.min(Math.max(30000, minimum), t));
     }
 
     function timeAgo(n) {

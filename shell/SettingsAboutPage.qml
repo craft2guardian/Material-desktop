@@ -176,7 +176,7 @@ Item {
                             text: "Material Desktop"
                             color: Theme.m3onPrimaryContainer
                             font.family: Theme.font
-                            font.pixelSize: 24
+                            font.pixelSize: Theme.px(24)
                             font.weight: Font.Medium
                         }
                         Text {

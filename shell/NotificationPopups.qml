@@ -43,18 +43,18 @@ PanelWindow {
 
         add: Transition {
             ParallelAnimation {
-                NumberAnimation { property: "x"; from: win.cardWidth; to: 0; duration: 450; easing.type: Easing.OutQuint }
-                NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 250 }
+                NumberAnimation { property: "x"; from: win.cardWidth; to: 0; duration: Theme.ms(450); easing.type: Easing.OutQuint }
+                NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Theme.ms(250) }
             }
         }
         remove: Transition {
             ParallelAnimation {
-                NumberAnimation { property: "x"; to: win.cardWidth * 0.6; duration: 200; easing.type: Easing.InCubic }
-                NumberAnimation { property: "opacity"; to: 0; duration: 200 }
+                NumberAnimation { property: "x"; to: win.cardWidth * 0.6; duration: Theme.ms(200); easing.type: Easing.InCubic }
+                NumberAnimation { property: "opacity"; to: 0; duration: Theme.ms(200) }
             }
         }
         displaced: Transition {
-            NumberAnimation { property: "y"; duration: 350; easing.type: Easing.OutQuint }
+            NumberAnimation { property: "y"; duration: Theme.ms(350); easing.type: Easing.OutQuint }
         }
 
         delegate: Item {
@@ -104,7 +104,7 @@ PanelWindow {
                 NumberAnimation on width {
                     from: slot.width - card.radius * 2
                     to: 0
-                    duration: slot.timeout
+                    duration: slot.timeout // a timer, not decoration: never shortened
                     running: slot.timeout > 0
                     paused: running && slot.hovered
                     onFinished: NotificationService.hidePopup(slot.modelData)

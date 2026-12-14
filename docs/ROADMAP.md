@@ -52,6 +52,10 @@ A normal window built in Quickshell, with a page per area.
 - [x] **System information**: device, OS, kernel, CPU, memory, GPU, disk, uptime *(untested)*
 - [ ] **System information**: live usage graphs
 - [ ] **Storage**: disks and partitions, usage by folder, clean caches and trash (UDisks2)
+- [x] **Mouse & touchpad**: speed, acceleration, natural scrolling, buttons, tap, scroll/click methods, focus follows mouse *(untested)*
+- [x] **Keyboard**: layouts with switch shortcut, repeat delay/speed, Num Lock, shortcut list *(untested)*
+- [x] **Accessibility**: text size (shell + GTK), pointer size, magnifier, reduce motion, notification time *(untested)*
+- [ ] **Accessibility**: screen reader, high contrast, sticky keys, on-screen keyboard
 - [ ] **App permissions**: camera, microphone, location, files and network per app, for Flatpak apps (portals / `flatpak override`)
 - [x] Password prompts (polkit agent), with a wrong-password shake *(untested)*
 - [x] **System update**: check, list and install dnf/pacman and Flatpak updates with progress, restart prompt, background checks *(untested)*
@@ -81,5 +85,5 @@ A normal window built in Quickshell, with a page per area.
 - [x] install.sh installs missing system packages (asks first)
 - [ ] Packages (Fedora COPR, Arch AUR)
 - [ ] Login screen theme (greetd)
-- [ ] Accessibility: full keyboard navigation, large text, high contrast
+- [ ] Accessibility: full keyboard navigation everywhere
 - [ ] A custom compositor (Smithay or wlroots), if labwc becomes limiting

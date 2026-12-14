@@ -77,18 +77,18 @@ Scope {
 
             scale: win.visible ? 1 : 0.92
             opacity: win.visible ? 1 : 0
-            Behavior on scale { NumberAnimation { duration: 400; easing.type: Easing.OutBack; easing.overshoot: 1.1 } }
-            Behavior on opacity { NumberAnimation { duration: 200 } }
+            Behavior on scale { NumberAnimation { duration: Theme.ms(400); easing.type: Easing.OutBack; easing.overshoot: 1.1 } }
+            Behavior on opacity { NumberAnimation { duration: Theme.ms(200) } }
 
             // Wrong password: a quick side-to-side shake.
             transform: Translate { id: shakeOffset; x: 0 }
             SequentialAnimation {
                 id: shake
-                NumberAnimation { target: shakeOffset; property: "x"; to: -14; duration: 50 }
-                NumberAnimation { target: shakeOffset; property: "x"; to: 12; duration: 70 }
-                NumberAnimation { target: shakeOffset; property: "x"; to: -8; duration: 60 }
-                NumberAnimation { target: shakeOffset; property: "x"; to: 5; duration: 50 }
-                NumberAnimation { target: shakeOffset; property: "x"; to: 0; duration: 40 }
+                NumberAnimation { target: shakeOffset; property: "x"; to: -14; duration: Theme.ms(50) }
+                NumberAnimation { target: shakeOffset; property: "x"; to: 12; duration: Theme.ms(70) }
+                NumberAnimation { target: shakeOffset; property: "x"; to: -8; duration: Theme.ms(60) }
+                NumberAnimation { target: shakeOffset; property: "x"; to: 5; duration: Theme.ms(50) }
+                NumberAnimation { target: shakeOffset; property: "x"; to: 0; duration: Theme.ms(40) }
             }
 
             ColumnLayout {
@@ -120,7 +120,7 @@ Scope {
                     text: "Authentication required"
                     color: Theme.m3onSurface
                     font.family: Theme.font
-                    font.pixelSize: 22
+                    font.pixelSize: Theme.px(22)
                 }
 
                 Text {

@@ -30,7 +30,10 @@ FloatingWindow {
         purple: ["#D0BCFF", "#381E72"],
         yellow: ["#E9C16C", "#3F2E00"],
         grey: ["#C9C5D0", "#313033"],
-        cyan: ["#82D3E0", "#00363D"]
+        cyan: ["#82D3E0", "#00363D"],
+        lime: ["#B5D37C", "#243600"],
+        sky: ["#9CCAFF", "#003258"],
+        pink: ["#FFB0C9", "#5D1133"]
     })
 
     readonly property var sections: [
@@ -67,6 +70,16 @@ FloatingWindow {
                 keys: "volume speaker headphones microphone mic audio output input mute"
             },
             {
+                id: "mouse", title: "Mouse & touchpad", icon: "mouse", hue: "lime",
+                subtitle: InputService.hasTouchpad ? "Pointer speed, scrolling, tap to click" : "Pointer speed, scrolling, buttons",
+                keys: "mouse touchpad trackpad pointer cursor speed scroll natural tap click left-handed acceleration focus"
+            },
+            {
+                id: "keyboard", title: "Keyboard", icon: "keyboard", hue: "sky",
+                subtitle: InputService.activeLayouts.map(c => c.toUpperCase()).join(", ") + " · repeat, shortcuts",
+                keys: "keyboard layout language input repeat delay num lock shortcuts keys typing"
+            },
+            {
                 id: "power", title: BatteryService.available ? "Battery & power" : "Power", icon: BatteryService.available ? "battery_full" : "bolt", hue: "green",
                 subtitle: BatteryService.available
                     ? `${Math.round(BatteryService.percent)}% · ${BatteryService.statusText}`
@@ -90,6 +103,22 @@ FloatingWindow {
                 id: "desktop", title: "Desktop & taskbar", icon: "dock_to_bottom", hue: "purple",
                 subtitle: `${Config.taskbarStyle === "floating" ? "Floating" : "Full-width"} taskbar · ${Config.pinnedApps.length} pinned apps`,
                 keys: "taskbar pinned apps pin launcher layout dock floating"
+            }
+        ],
+        [
+            {
+                id: "accessibility", title: "Accessibility", icon: "accessibility_new", hue: "pink",
+                subtitle: (() => {
+                    const on = [];
+                    if (Config.textScale > 1.01)
+                        on.push("Larger text");
+                    if (InputService.flag("magnifier.keys", false))
+                        on.push("Magnifier");
+                    if (Config.reduceMotion)
+                        on.push("Reduce motion");
+                    return on.length > 0 ? on.join(" · ") : "Text size, pointer size, magnifier, motion";
+                })(),
+                keys: "accessibility a11y text size font bigger large cursor pointer magnifier zoom motion animation vision"
             }
         ],
         [
@@ -316,8 +345,8 @@ FloatingWindow {
 
                 ParallelAnimation {
                     id: enter
-                    NumberAnimation { target: pageHost; property: "opacity"; from: 0; to: 1; duration: 250 }
-                    NumberAnimation { target: rise; property: "y"; from: 24; to: 0; duration: 400; easing.type: Easing.OutQuint }
+                    NumberAnimation { target: pageHost; property: "opacity"; from: 0; to: 1; duration: Theme.ms(250) }
+                    NumberAnimation { target: rise; property: "y"; from: 24; to: 0; duration: Theme.ms(400); easing.type: Easing.OutQuint }
                 }
 
                 Loader {
@@ -327,6 +356,9 @@ FloatingWindow {
                         switch (SettingsApp.page) {
                         case "bluetooth": return bluetoothPage;
                         case "display": return displayPage;
+                        case "mouse": return mousePage;
+                        case "keyboard": return keyboardPage;
+                        case "accessibility": return accessibilityPage;
                         case "sound": return soundPage;
                         case "power": return powerPage;
                         case "notifications": return notificationsPage;
@@ -364,6 +396,21 @@ FloatingWindow {
     Component {
         id: displayPage
         SettingsDisplayPage {}
+    }
+
+    Component {
+        id: mousePage
+        SettingsMousePage {}
+    }
+
+    Component {
+        id: keyboardPage
+        SettingsKeyboardPage {}
+    }
+
+    Component {
+        id: accessibilityPage
+        SettingsAccessibilityPage {}
     }
 
     Component {

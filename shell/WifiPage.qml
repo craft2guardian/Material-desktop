@@ -59,7 +59,7 @@ Item {
                 text: "Wi-Fi"
                 color: Theme.m3onSurface
                 font.family: Theme.font
-                font.pixelSize: 22
+                font.pixelSize: Theme.px(22)
             }
 
             IconButton {

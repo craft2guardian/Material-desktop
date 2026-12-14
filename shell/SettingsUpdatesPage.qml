@@ -170,7 +170,7 @@ Item {
                                 wrapMode: Text.Wrap
                                 color: statusCard.fg
                                 font.family: Theme.font
-                                font.pixelSize: 22
+                                font.pixelSize: Theme.px(22)
                                 text: {
                                     if (!page.supported && UpdateService.ready)
                                         return "Updates aren't supported here yet";
@@ -232,7 +232,7 @@ Item {
                             radius: 3
                             width: parent.width * Math.max(0, UpdateService.progress)
                             color: Theme.m3primary
-                            Behavior on width { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
+                            Behavior on width { NumberAnimation { duration: Theme.ms(400); easing.type: Easing.OutCubic } }
                         }
 
                         Rectangle {
@@ -304,7 +304,7 @@ Item {
                         icon: "expand_more"
                         color: Theme.m3onSurfaceVariant
                         rotation: page.showSystemList ? 180 : 0
-                        Behavior on rotation { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } }
+                        Behavior on rotation { NumberAnimation { duration: Theme.ms(350); easing.type: Easing.OutQuint } }
                     }
                 }
 
@@ -330,7 +330,7 @@ Item {
                         icon: "expand_more"
                         color: Theme.m3onSurfaceVariant
                         rotation: page.showFlatpakList ? 180 : 0
-                        Behavior on rotation { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } }
+                        Behavior on rotation { NumberAnimation { duration: Theme.ms(350); easing.type: Easing.OutQuint } }
                     }
                 }
 
@@ -368,7 +368,7 @@ Item {
                         icon: "expand_more"
                         color: Theme.m3onSurfaceVariant
                         rotation: page.showDetails ? 180 : 0
-                        Behavior on rotation { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } }
+                        Behavior on rotation { NumberAnimation { duration: Theme.ms(350); easing.type: Easing.OutQuint } }
                     }
                 }
 
@@ -392,7 +392,7 @@ Item {
                             textFormat: Text.PlainText
                             color: Theme.m3onSurfaceVariant
                             font.family: "monospace"
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.px(12)
                         }
                     }
                 }

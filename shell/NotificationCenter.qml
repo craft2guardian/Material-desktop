@@ -53,7 +53,7 @@ Popout {
                     text: Qt.formatDate(clock.date, "d MMMM")
                     color: Theme.m3onSurface
                     font.family: Theme.font
-                    font.pixelSize: 22
+                    font.pixelSize: Theme.px(22)
                 }
             }
 
@@ -125,18 +125,18 @@ Popout {
 
             add: Transition {
                 ParallelAnimation {
-                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 250 }
-                    NumberAnimation { property: "x"; from: 40; to: 0; duration: 350; easing.type: Easing.OutQuint }
+                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Theme.ms(250) }
+                    NumberAnimation { property: "x"; from: 40; to: 0; duration: Theme.ms(350); easing.type: Easing.OutQuint }
                 }
             }
             remove: Transition {
                 ParallelAnimation {
-                    NumberAnimation { property: "opacity"; to: 0; duration: 180 }
-                    NumberAnimation { property: "x"; to: list.width * 0.5; duration: 200; easing.type: Easing.InCubic }
+                    NumberAnimation { property: "opacity"; to: 0; duration: Theme.ms(180) }
+                    NumberAnimation { property: "x"; to: list.width * 0.5; duration: Theme.ms(200); easing.type: Easing.InCubic }
                 }
             }
             displaced: Transition {
-                NumberAnimation { property: "y"; duration: 300; easing.type: Easing.OutQuint }
+                NumberAnimation { property: "y"; duration: Theme.ms(300); easing.type: Easing.OutQuint }
             }
 
             delegate: ColumnLayout {

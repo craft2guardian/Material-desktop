@@ -273,7 +273,7 @@ PanelWindow {
                         text: NotificationService.unread > 99 ? "99+" : NotificationService.unread
                         color: "#601410"
                         font.family: Theme.font
-                        font.pixelSize: 11
+                        font.pixelSize: Theme.px(11)
                         font.weight: Font.DemiBold
                     }
                 }

@@ -32,7 +32,12 @@ and shared by the shell, window title bars and menus.
   Do not disturb, and a month calendar.
 - **Settings app**, in the style of Android desktop settings: search,
   grouped categories, and pages for Network, Bluetooth, Sound, Battery &
-  power, Display (brightness, Night light, resolution, refresh rate,
+  power, Mouse & touchpad (speed, acceleration, natural scrolling,
+  left-handed, tap to click, scroll and right-click methods, focus
+  follows mouse), Keyboard (layouts and switch shortcut, repeat delay
+  and speed, Num Lock, shortcut list), Accessibility (text size, pointer
+  size, magnifier, reduce motion, notification time), Display
+  (brightness, Night light, resolution, refresh rate,
   scale, rotation, multi-screen position, with an automatic revert if a
   change goes wrong), Notifications, Wallpaper & style (pick from your Pictures
   folder), Desktop & taskbar (taskbar style, pinned apps), and About &
@@ -135,6 +140,11 @@ Use the **Settings** app. Settings are saved to
 `~/.config/material-desktop/settings.json`, which you can also edit by
 hand (changes apply live), e.g. the lock and power-menu commands.
 
+Mouse, touchpad, keyboard and magnifier settings are written to your
+labwc `rc.xml` and `environment` files by `scripts/labwc-settings.py`,
+which keeps your own settings and comments. Your original `rc.xml` is
+backed up once as `rc.xml.before-material-desktop`.
+
 ## Update
 
 Settings › About & updates › **Check**, then **Update now**. Or run
@@ -161,6 +171,7 @@ shell/            Quickshell (QML) shell
   UpdateService.qml   system and Flatpak updates
   PolkitDialog.qml    password prompt (polkit agent)
   Expander.qml        smooth open/close for lists
+  InputService.qml    mouse, touchpad, keyboard, cursor (via labwc-settings.py)
   NotificationPopups.qml, NotificationCenter.qml, NotificationCard.qml
   Wallpaper.qml   wallpaper layer
   WallpaperService.qml  current wallpaper + IPC to change it
@@ -172,7 +183,7 @@ labwc/
   theme/          Material-desktop window theme (themerc + SVG buttons)
   config/         starter rc.xml and autostart
 matugen/          matugen config and colour templates
-scripts/          update, colours, title-bar buttons, default wallpaper
+scripts/          update, labwc settings, colours, title-bar buttons, default wallpaper
 docs/             roadmap
 ```
 

@@ -20,7 +20,7 @@ Item {
 
     Behavior on implicitHeight {
         NumberAnimation {
-            duration: ex.expanded ? 400 : 250
+            duration: Theme.ms(ex.expanded ? 400 : 250)
             easing.type: ex.expanded ? Easing.OutQuint : Easing.InOutCubic
         }
     }
@@ -33,8 +33,8 @@ Item {
         opacity: ex.expanded ? 1 : 0
         transform: Translate {
             y: ex.expanded ? 0 : -12
-            Behavior on y { NumberAnimation { duration: 400; easing.type: Easing.OutQuint } }
+            Behavior on y { NumberAnimation { duration: Theme.ms(400); easing.type: Easing.OutQuint } }
         }
-        Behavior on opacity { NumberAnimation { duration: ex.expanded ? 300 : 150 } }
+        Behavior on opacity { NumberAnimation { duration: Theme.ms(ex.expanded ? 300 : 150) } }
     }
 }

@@ -199,7 +199,7 @@ Item {
                             text: screenBox.modelData.n
                             color: screenBox.isSel ? Theme.m3onPrimaryContainer : Theme.m3onSurface
                             font.family: Theme.font
-                            font.pixelSize: 22
+                            font.pixelSize: Theme.px(22)
                             font.weight: Font.Medium
                         }
 
@@ -252,7 +252,7 @@ Item {
                         icon: "expand_more"
                         color: Theme.m3onSurfaceVariant
                         rotation: page.picker === "resolution" ? 180 : 0
-                        Behavior on rotation { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } }
+                        Behavior on rotation { NumberAnimation { duration: Theme.ms(350); easing.type: Easing.OutQuint } }
                     }
                 }
 
@@ -310,7 +310,7 @@ Item {
                         icon: "expand_more"
                         color: Theme.m3onSurfaceVariant
                         rotation: page.picker === "refresh" ? 180 : 0
-                        Behavior on rotation { NumberAnimation { duration: 350; easing.type: Easing.OutQuint } }
+                        Behavior on rotation { NumberAnimation { duration: Theme.ms(350); easing.type: Easing.OutQuint } }
                     }
                 }
 

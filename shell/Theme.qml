@@ -30,22 +30,34 @@ Singleton {
     readonly property color m3onTertiaryContainer: c.m3onTertiaryContainer
     readonly property color m3error: c.m3error
 
-    // Typography (M3 type scale, roughly).
+    // Typography (M3 type scale, roughly). Sizes follow the text size set
+    // in Settings > Accessibility; use px() for any other text size.
     readonly property string font: "Roboto Flex"
     readonly property string iconFont: "Material Symbols Rounded"
-    readonly property int bodyLarge: 16
-    readonly property int bodyMedium: 14
-    readonly property int labelMedium: 12
-    readonly property int titleMedium: 16
+    readonly property real fontScale: Config.textScale
+    readonly property int bodyLarge: px(16)
+    readonly property int bodyMedium: px(14)
+    readonly property int labelMedium: px(12)
+    readonly property int titleMedium: px(16)
+
+    function px(size) {
+        return Math.round(size * fontScale);
+    }
 
     // Shape.
     readonly property int radiusSmall: 12
     readonly property int radiusMedium: 16
     readonly property int radiusLarge: 28
 
-    // Motion.
-    readonly property int durationShort: 150
-    readonly property int durationMedium: 250
+    // Motion. With "Reduce motion" on, animations finish instantly; use
+    // ms() for any animation duration.
+    readonly property bool reduceMotion: Config.reduceMotion
+    readonly property int durationShort: ms(150)
+    readonly property int durationMedium: ms(250)
+
+    function ms(duration) {
+        return reduceMotion ? 0 : duration;
+    }
 
     FileView {
         path: `${Quickshell.env("HOME")}/.config/material-desktop/colors.json`

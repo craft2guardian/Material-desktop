@@ -33,8 +33,8 @@ PanelWindow {
 
         scale: win.visible ? 1 : 0.9
         opacity: win.visible ? 1 : 0
-        Behavior on scale { NumberAnimation { duration: 350; easing.type: Easing.OutBack; easing.overshoot: 1.1 } }
-        Behavior on opacity { NumberAnimation { duration: 200 } }
+        Behavior on scale { NumberAnimation { duration: Theme.ms(350); easing.type: Easing.OutBack; easing.overshoot: 1.1 } }
+        Behavior on opacity { NumberAnimation { duration: Theme.ms(200) } }
 
         Keys.onReturnPressed: DisplayService.keep()
         Keys.onEscapePressed: DisplayService.revert()
@@ -60,7 +60,7 @@ PanelWindow {
                 text: "Keep these display settings?"
                 color: Theme.m3onSurface
                 font.family: Theme.font
-                font.pixelSize: 22
+                font.pixelSize: Theme.px(22)
             }
 
             Text {
@@ -85,7 +85,7 @@ PanelWindow {
                     height: parent.height
                     radius: 2
                     color: Theme.m3primary
-                    Behavior on width { NumberAnimation { duration: 1000 } }
+                    Behavior on width { NumberAnimation { duration: Theme.ms(1000) } }
                 }
             }
 

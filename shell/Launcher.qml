@@ -237,7 +237,7 @@ Popout {
                             text: (Quickshell.env("USER") ?? "?").charAt(0).toUpperCase()
                             color: Theme.m3onPrimary
                             font.family: Theme.font
-                            font.pixelSize: 16
+                            font.pixelSize: Theme.px(16)
                             font.weight: Font.DemiBold
                         }
                     }
