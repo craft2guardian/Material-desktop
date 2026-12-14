@@ -103,13 +103,13 @@ Popout {
                     onToggled: BatteryService.nextProfile()
                 }
 
-                // TODO: notifications (milestone 3).
                 QsTile {
                     width: qs.tileWidth
-                    icon: "do_not_disturb_on"
+                    icon: NotificationService.dnd ? "do_not_disturb_on" : "do_not_disturb_off"
                     title: "Do not disturb"
-                    subtitle: "Coming soon"
-                    available: false
+                    subtitle: NotificationService.dnd ? "On" : "Off"
+                    active: NotificationService.dnd
+                    onToggled: NotificationService.setDnd(!NotificationService.dnd)
                 }
             }
 

@@ -25,6 +25,11 @@ and shared by the shell, window title bars and menus.
   - Bluetooth: pair, connect, disconnect, forget; device battery levels
   - Sound: output and microphone volume, mute, device picker
   - Battery: charge, time left, health, power mode
+- **Notifications**: Material pop-ups above the taskbar with actions,
+  images and inline replies; they hide after a few seconds (paused while
+  hovered) and stay in the **notification centre**, which opens from the
+  bell or the clock: history grouped by app, clear one, an app's or all,
+  Do not disturb, and a month calendar.
 - **Animated popups**: the launcher and quick settings grow in from the
   taskbar with Material 3 easing; quick settings pages slide.
 - **Window theme for labwc**: Material 3 title bars with round
@@ -119,6 +124,8 @@ shell/            Quickshell (QML) shell
   AudioService.qml, BluetoothService.qml, BatteryService.qml
                   sound, Bluetooth and battery state and actions
   *Page.qml       quick settings detail pages
+  NotificationService.qml  notification server, history, Do not disturb
+  NotificationPopups.qml, NotificationCenter.qml, NotificationCard.qml
   Wallpaper.qml   wallpaper layer
   WallpaperService.qml  current wallpaper + IPC to change it
   assets/         default wallpaper
@@ -145,6 +152,9 @@ The default wallpaper is original artwork made by
 
 ## Known limitations
 
+- **Only one notification server can run.** If mako, dunst or another
+  notification daemon starts in your session, stop it, or Material
+  Desktop's notifications won't appear.
 - **Bluetooth devices that need a PIN or passkey** (some keyboards and
   phones) can't be paired from the shell yet, because Quickshell doesn't
   support authenticated pairing. Pair them once with `bluetoothctl` or

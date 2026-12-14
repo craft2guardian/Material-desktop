@@ -199,29 +199,85 @@ PanelWindow {
                 }
             }
 
-            ColumnLayout {
-                Layout.leftMargin: 4
-                Layout.rightMargin: 4
-                spacing: 0
-                Text {
-                    Layout.alignment: Qt.AlignRight
-                    text: Qt.formatDateTime(clock.date, "hh:mm")
+            // Clock: opens the notification centre and calendar.
+            Rectangle {
+                implicitHeight: 44
+                implicitWidth: clockCol.implicitWidth + 24
+                radius: 22
+                color: Popouts.notifications ? Theme.m3surfaceContainerHighest : "transparent"
+
+                Rectangle {
+                    anchors.fill: parent
+                    radius: parent.radius
                     color: Theme.m3onSurface
-                    font.family: Theme.font
-                    font.pixelSize: Theme.bodyMedium
-                    font.weight: Font.Medium
+                    opacity: clockMouse.pressed ? 0.12 : clockMouse.containsMouse ? 0.08 : 0
                 }
-                Text {
-                    Layout.alignment: Qt.AlignRight
-                    text: Qt.formatDateTime(clock.date, "dd/MM/yyyy")
-                    color: Theme.m3onSurfaceVariant
-                    font.family: Theme.font
-                    font.pixelSize: Theme.labelMedium
+
+                ColumnLayout {
+                    id: clockCol
+                    anchors.centerIn: parent
+                    spacing: 0
+
+                    Text {
+                        Layout.alignment: Qt.AlignRight
+                        text: Qt.formatDateTime(clock.date, "hh:mm")
+                        color: Theme.m3onSurface
+                        font.family: Theme.font
+                        font.pixelSize: Theme.bodyMedium
+                        font.weight: Font.Medium
+                    }
+                    Text {
+                        Layout.alignment: Qt.AlignRight
+                        text: Qt.formatDateTime(clock.date, "dd/MM/yyyy")
+                        color: Theme.m3onSurfaceVariant
+                        font.family: Theme.font
+                        font.pixelSize: Theme.labelMedium
+                    }
+                }
+
+                MouseArea {
+                    id: clockMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Popouts.toggle("notifications")
                 }
             }
 
-            // TODO: notification centre.
-            IconButton { icon: "notifications" }
+            // Notifications: bell with an unread badge.
+            Item {
+                implicitWidth: 44
+                implicitHeight: 44
+
+                IconButton {
+                    anchors.fill: parent
+                    icon: NotificationService.icon
+                    tonal: Popouts.notifications
+                    onClicked: Popouts.toggle("notifications")
+                }
+
+                Rectangle {
+                    visible: NotificationService.unread > 0 && !NotificationService.dnd
+                    anchors.top: parent.top
+                    anchors.right: parent.right
+                    anchors.topMargin: 4
+                    anchors.rightMargin: 2
+                    height: 18
+                    width: Math.max(18, badgeText.implicitWidth + 10)
+                    radius: 9
+                    color: Theme.m3error
+
+                    Text {
+                        id: badgeText
+                        anchors.centerIn: parent
+                        text: NotificationService.unread > 99 ? "99+" : NotificationService.unread
+                        color: "#601410"
+                        font.family: Theme.font
+                        font.pixelSize: 11
+                        font.weight: Font.DemiBold
+                    }
+                }
+            }
         }
     }
 }

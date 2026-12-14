@@ -24,14 +24,15 @@ it's planned as one app rather than separate tools.
 - [x] Battery: taskbar icon and percentage, charging state, time left, health, power modes (UPower) *(untested)*
 - [x] Bluetooth: on/off, scan, pair, connect, disconnect, forget, device battery (BlueZ) *(untested)*
 - [ ] Bluetooth: pairing devices that need a PIN (needs a BlueZ agent)
-- [ ] Do not disturb and Night light tiles
+- [x] Do not disturb tile *(untested)*
+- [ ] Night light tile
 - [ ] Edit tiles (reorder, add, remove) and the settings button
 - [ ] System tray for background apps (StatusNotifierItem)
 
 ## 3. Notifications and lock screen
-- [ ] Notification server: Material pop-ups with actions and replies
-- [ ] Notification centre: history, grouped by app, clear all; calendar
-- [ ] Do not disturb mode
+- [x] Notification server: Material pop-ups with actions, images and replies *(untested)*
+- [x] Notification centre: history, grouped by app, clear all; calendar *(untested)*
+- [x] Do not disturb mode, remembered between sessions *(untested)*
 - [ ] Lock screen: clock, password, notification count, media controls
 - [ ] Lock screen animations: blur in, unlock morph, wrong-password shake
 - [ ] Lock on idle and before sleep

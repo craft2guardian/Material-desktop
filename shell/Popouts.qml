@@ -5,6 +5,7 @@ pragma Singleton
 // IPC (for key bindings):
 //   qs -c material-desktop ipc call launcher toggle
 //   qs -c material-desktop ipc call quicksettings toggle
+//   qs -c material-desktop ipc call notificationcentre toggle
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -12,11 +13,12 @@ import Quickshell.Io
 Singleton {
     id: root
 
-    // "" | "launcher" | "quicksettings"
+    // "" | "launcher" | "quicksettings" | "notifications"
     property string current: ""
 
     readonly property bool launcher: current === "launcher"
     readonly property bool quickSettings: current === "quicksettings"
+    readonly property bool notifications: current === "notifications"
 
     function toggle(name: string) {
         current = current === name ? "" : name;
@@ -55,6 +57,22 @@ Singleton {
 
         function show(): void {
             root.open("quicksettings");
+        }
+
+        function hide(): void {
+            root.close();
+        }
+    }
+
+    IpcHandler {
+        target: "notificationcentre"
+
+        function toggle(): void {
+            root.toggle("notifications");
+        }
+
+        function show(): void {
+            root.open("notifications");
         }
 
         function hide(): void {

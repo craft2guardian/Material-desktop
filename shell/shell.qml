@@ -33,4 +33,12 @@ ShellRoot {
     QuickSettings {
         screen: Quickshell.screens[0]
     }
+
+    NotificationCenter {
+        screen: Quickshell.screens[0]
+    }
+
+    NotificationPopups {
+        screen: Quickshell.screens[0]
+    }
 }
