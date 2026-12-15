@@ -23,6 +23,12 @@ and shared by the shell, window title bars and menus.
   a calculator (Enter copies the answer), `> command` to run something,
   and web search, with a preview pane and actions (open, open folder,
   copy path, pin to taskbar).
+- **Startup apps**: apps that start when you log in, using the standard
+  autostart folders, so apps that add themselves (Nextcloud, Discord, …)
+  work. Manage them in Settings › Startup apps: turn on or off, remove,
+  add any installed app or a custom command. Entries meant only for
+  GNOME or KDE, and ones that would clash with Material Desktop
+  (other notification daemons, password prompts), are skipped.
 - **Quick settings**: opens from the status chip (scroll on the chip to
   change volume). Tiles for Wi-Fi, Bluetooth and power mode, a volume
   slider and a battery chip, each with its own page:
@@ -203,7 +209,7 @@ labwc/
   config/         starter rc.xml and autostart
 matugen/          matugen config and colour templates
 session/          login screen entry and session launcher
-scripts/          update, labwc settings, colours, title-bar buttons, default wallpaper
+scripts/          update, labwc settings, startup apps, colours, title-bar buttons, default wallpaper
 docs/             roadmap
 ```
 

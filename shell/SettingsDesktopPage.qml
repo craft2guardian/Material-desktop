@@ -81,13 +81,10 @@ Item {
                         last: index === page.pinnedEntries.length - 1
                         title: modelData.entry?.name ?? modelData.id
                         subtitle: modelData.entry ? "" : "Not installed (skipped on the taskbar)"
-
-                        IconImage {
-                            visible: pinRow.modelData.entry !== null
-                            implicitSize: 28
-                            source: Quickshell.iconPath(pinRow.modelData.entry?.icon ?? "", "application-x-executable")
-                        }
-                        Item { implicitWidth: 8 }
+                        iconSource: modelData.entry ? Quickshell.iconPath(modelData.entry.icon ?? "", "application-x-executable") : ""
+                        icon: "apps"
+                        iconBg: Theme.m3surfaceContainerHighest
+                        iconFg: Theme.m3onSurfaceVariant
                         IconButton {
                             icon: "arrow_upward"
                             opacity: pinRow.index > 0 ? 1 : 0.3
@@ -169,11 +166,7 @@ Item {
                         last: index === page.addResults.length - 1
                         title: modelData.name
                         subtitle: modelData.genericName ?? ""
-
-                        IconImage {
-                            implicitSize: 28
-                            source: Quickshell.iconPath(addRow.modelData.icon ?? "", "application-x-executable")
-                        }
+                        iconSource: Quickshell.iconPath(modelData.icon ?? "", "application-x-executable")
                         M3Button {
                             text: "Pin"
                             kind: "tonal"

@@ -141,7 +141,7 @@ say "Window theme copied to $DATA/themes/Material-desktop"
 
 # 3. Scripts and matugen templates -> ~/.config/material-desktop
 mkdir -p "$CONFIG/material-desktop/scripts" "$CONFIG/material-desktop/matugen"
-cp "$REPO/scripts/gen-labwc-buttons.py" "$REPO/scripts/set-colours.sh" "$REPO/scripts/labwc-settings.py" "$CONFIG/material-desktop/scripts/"
+cp "$REPO/scripts/gen-labwc-buttons.py" "$REPO/scripts/set-colours.sh" "$REPO/scripts/labwc-settings.py" "$REPO/scripts/autostart.py" "$CONFIG/material-desktop/scripts/"
 cp "$REPO/matugen/templates/"* "$CONFIG/material-desktop/matugen/"
 say "Scripts and colour templates copied to $CONFIG/material-desktop"
 

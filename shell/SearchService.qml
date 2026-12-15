@@ -28,6 +28,7 @@ Singleton {
         { id: "notifications", title: "Notifications", icon: "notifications", keys: "do not disturb dnd alerts" },
         { id: "wallpaper", title: "Wallpaper & style", icon: "palette", keys: "background theme colour color picture" },
         { id: "desktop", title: "Desktop & taskbar", icon: "dock_to_bottom", keys: "taskbar pinned apps floating" },
+        { id: "startup", title: "Startup apps", icon: "rocket_launch", keys: "startup autostart login boot automatically" },
         { id: "accessibility", title: "Accessibility", icon: "accessibility_new", keys: "text size bigger cursor magnifier zoom motion" },
         { id: "updates", title: "System updates", icon: "system_update", keys: "update upgrade dnf flatpak packages" },
         { id: "about", title: "About & updates", icon: "info", keys: "version system information cpu memory disk" }

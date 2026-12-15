@@ -33,7 +33,8 @@ FloatingWindow {
         cyan: ["#82D3E0", "#00363D"],
         lime: ["#B5D37C", "#243600"],
         sky: ["#9CCAFF", "#003258"],
-        pink: ["#FFB0C9", "#5D1133"]
+        pink: ["#FFB0C9", "#5D1133"],
+        amber: ["#FFB951", "#462A00"]
     })
 
     readonly property var sections: [
@@ -103,6 +104,11 @@ FloatingWindow {
                 id: "desktop", title: "Desktop & taskbar", icon: "dock_to_bottom", hue: "purple",
                 subtitle: `${Config.taskbarStyle === "floating" ? "Floating" : "Full-width"} taskbar · ${Config.pinnedApps.length} pinned apps`,
                 keys: "taskbar pinned apps pin launcher layout dock floating"
+            },
+            {
+                id: "startup", title: "Startup apps", icon: "rocket_launch", hue: "amber",
+                subtitle: "Apps that start when you log in",
+                keys: "startup autostart login boot start automatically background apps run at login"
             }
         ],
         [
@@ -364,6 +370,7 @@ FloatingWindow {
                         case "notifications": return notificationsPage;
                         case "wallpaper": return wallpaperPage;
                         case "desktop": return desktopPage;
+                        case "startup": return startupPage;
                         case "about": return aboutPage;
                         case "updates": return updatesPage;
                         default: return networkPage;
@@ -441,6 +448,11 @@ FloatingWindow {
     Component {
         id: updatesPage
         SettingsUpdatesPage {}
+    }
+
+    Component {
+        id: startupPage
+        SettingsStartupPage {}
     }
 
     Component {

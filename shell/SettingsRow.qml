@@ -3,11 +3,13 @@
 // Put a switch, button or other control inside it to show on the right.
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Widgets
 
 Rectangle {
     id: row
 
     property string icon: ""
+    property string iconSource: ""   // an app icon image, shown instead of `icon`
     property color iconBg: "transparent"
     property color iconFg: Theme.m3onSurface
     property string title: ""
@@ -61,9 +63,17 @@ Rectangle {
         anchors.rightMargin: 16
         spacing: 16
 
+        // App icon image
+        IconImage {
+            visible: row.iconSource !== ""
+            implicitSize: 36
+            Layout.preferredWidth: 40
+            source: row.iconSource
+        }
+
         // Icon in a coloured circle (or plain, if no background colour)
         Rectangle {
-            visible: row.icon !== ""
+            visible: row.icon !== "" && row.iconSource === ""
             implicitWidth: 40
             implicitHeight: 40
             radius: 20

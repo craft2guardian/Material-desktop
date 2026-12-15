@@ -61,6 +61,7 @@ A normal window built in Quickshell, with a page per area.
 - [x] **System update**: check, list and install dnf/pacman and Flatpak updates with progress, restart prompt, background checks *(untested)*
 - [x] **Update Material Desktop**: version, check GitHub, what's new, update and restart *(untested)*
 - [x] Settings saved to `~/.config/material-desktop/settings.json`
+- [x] **Startup apps**: XDG autostart at login, managed in Settings *(untested)*
 
 ## 5. Windows and virtual desktops
 - [x] Snap with keys: Super+arrows *(labwc)*
