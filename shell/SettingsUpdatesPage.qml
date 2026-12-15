@@ -261,7 +261,7 @@ Item {
                             visible: page.supported && (page.st === "none" || page.st === "failed" || page.st === "idle" || page.st === "available")
                             text: "Check again"
                             kind: page.st === "available" ? "text" : "tonal"
-                            onClicked: UpdateService.check()
+                            onClicked: UpdateService.check(true)
                         }
                         M3Button {
                             visible: page.st === "available"

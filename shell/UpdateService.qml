@@ -81,11 +81,16 @@ Singleton {
 
     // --- Actions --------------------------------------------------------
 
-    function check() {
+    // refresh: download fresh package lists first (the "Check again"
+    // button). Without it, use the lists Fedora keeps up to date itself
+    // (dnf-makecache), which is quick and doesn't lock dnf, so it never
+    // gets in the way of your own dnf commands.
+    function check(refresh) {
         if (!ready || busy || manager === "")
             return;
         state = "checking";
         message = "";
+        checkProc.refresh = refresh === true;
         checkProc.running = true;
     }
 
@@ -151,8 +156,12 @@ Singleton {
     Process {
         id: checkProc
         property var lines: []
+        property bool refresh: false
         command: root.manager === "dnf"
-            ? ["sh", "-c", "dnf -q check-update --refresh 2>/dev/null; c=$?; if [ $c -ne 0 ] && [ $c -ne 100 ]; then dnf -q check-update 2>/dev/null; c=$?; fi; [ $c -eq 0 ] || [ $c -eq 100 ]"]
+            ? (refresh
+                ? ["sh", "-c", "dnf -q check-update --refresh 2>/dev/null; c=$?; if [ $c -ne 0 ] && [ $c -ne 100 ]; then dnf -q check-update 2>/dev/null; c=$?; fi; [ $c -eq 0 ] || [ $c -eq 100 ]"]
+                // Cached lists only; if there are none yet, a normal check.
+                : ["sh", "-c", "dnf -q -C check-update 2>/dev/null; c=$?; if [ $c -ne 0 ] && [ $c -ne 100 ]; then dnf -q check-update 2>/dev/null; c=$?; fi; [ $c -eq 0 ] || [ $c -eq 100 ]"])
             : ["sh", "-c", "if command -v checkupdates >/dev/null; then checkupdates; c=$?; [ $c -eq 0 ] || [ $c -eq 2 ]; else pacman -Qu; true; fi"]
         onStarted: lines = []
         stdout: SplitParser {
@@ -262,7 +271,7 @@ Singleton {
         target: "updates"
 
         function check(): void {
-            root.check();
+            root.check(true);
         }
 
         function install(): void {
